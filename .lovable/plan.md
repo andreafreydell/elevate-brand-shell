@@ -1,116 +1,23 @@
-Revise the warehouse SOP into a strictly ground-team WMS execution PDF, written in plain operational language and explicitly separated from GEA’s internal systems.
+# GEA retail pivot: what I can reach right now (read-only check)
 
-1. Document objective
-- Create a short branded SOP for the ground team only.
-- Make clear that Shopify/WMS is their only working surface.
-- State that GEA admin handles internal rental tracking separately.
-- Exclude all internal system details, including backend terminology, table names, routes, and status labels.
+Nothing was written, deployed, changed or published while checking this.
 
-2. Language constraints
-- Use only this working vocabulary throughout the SOP:
-  - Assigned serial
-  - Pick exact unit
-  - Ship through normal WMS flow
-  - Receive return
-  - Restock
-  - Do not restock
-  - Escalate to GEA admin
-- Avoid any technical or internal-operating language beyond that.
+## What I found
+- **Store**: confirmed as 1iggem-wc.myshopify.com.
+- **My built-in Shopify tools**: the store token has **expired** (`list_price_rules` failed: "Online access token expired"). Until the Shopify account is reconnected in chat, I can't read price rules, discount codes or products through these tools.
+- **The backend's own Shopify app ("GEA Rental Backend")**: its login keys are stored (client ID and secret, the webhook secret, the store domain). Backend functions get a fresh 24-hour token from them on demand. Scopes known to be granted: orders, customers, returns, fulfillments, webhooks, plus writing price rules (GEAPILOT was created in Round 4). **Not checked yet**: `read_discounts`/`write_discounts` for automatic discounts, and whether Functions can be deployed.
+- **Shopify Functions**: the project has no `extensions/` folder and no Shopify CLI setup. **I can't deploy a Shopify Function from here.** Functions have to be built and released from the founder's Shopify Partner/Dev Dashboard app using Shopify CLI. An automatic discount that uses an *existing* released Function (or a basic native automatic discount) can be created through the Admin API, as long as the app has `write_discounts`.
+- **Backend functions**: I can deploy the existing functions (shopify-order-paid, gea-open-cycle, and the others) in project nwgndnochdbpjijhnbgq directly.
+- **Current leakage risk** (from the code): `gea_cycle_open` is a customer tag that feeds a customer-segment automatic discount set up in Shopify admin. While a member has that tag, the discount applies to every eligible product in their cart, retail lines included. `shopify-order-paid` removes the tag once the order is paid. It finds rental lines by variant ID in `inventory_units`, so retail lines on the same variants **would currently reserve serials**. Nothing in the backend reads `gea_purchase_mode` yet.
+- **Leftover temporary secrets** that can be deleted later: ADMIN_LINK_TMP, GEA_TMP_LINK_KEY, R4_DISCOUNT_TMP, WEBHOOK_ADMIN_TMP, REGISTER_WEBHOOKS_KEY.
+- **Live active discount rules**: **not readable right now** because of the expired token above. Known from earlier work: GEAPILOT (100% off the Rental collection 320845938788, once per customer) and the `gea_cycle_open` segment automatic discount.
 
-3. Core messages to communicate
-- Shopify/WMS is the only tool the ground team should use.
-- GEA admin handles the internal rental backend.
-- Every rental order has an assigned serial.
-- The team must pick that exact serial.
-- They must never substitute another unit unless GEA admin instructs them.
-- Returns must be handled through the normal WMS return flow.
-- Clean or acceptable returns should be restocked.
-- Damaged or questionable returns should be processed but not restocked.
-- Anything unusual must be escalated to GEA admin.
-- The internal admin console is not for warehouse use.
+## What has to happen before going live
+1. Reconnect the Shopify account in chat so I can list the live discounts, both price rules and automatic ones.
+2. Have a **one-off read-only helper approved**. It would check the backend app's granted scopes, list automatic discounts and their Function IDs, then be deleted. (Creating it counts as a deploy, so I need a yes first.)
+3. The tiered pricing needs a released Shopify Function: $39.95 each for 1–4, $15.99 each for 5–9, and round(q*11995/10) cents total for 10+. Native discounts can't produce "total = q*1199.5" exactly. This needs a Product Discount Function or Cart Transform built with Shopify CLI in the founder's Dev Dashboard app, and `write_discounts` granted.
+4. Backend change, after approval: in `shopify-order-paid`, skip reservation and membership enrollment for any line with property `gea_purchase_mode=retail`. Earned legacy entitlements stay the same.
+5. Keep the legacy discount away from retail: limit the `gea_cycle_open` automatic discount so it skips lines marked retail (via the Function), or point it at a rental-only collection that contains no retail variants.
 
-4. Recommended PDF structure
-- Keep it to 1–2 pages maximum.
-- Page 1:
-  - Title and purpose
-  - Who does what
-  - Order and shipping workflow
-- Page 2:
-  - Return workflow
-  - Restock vs do not restock
-  - Exceptions and escalation
-  - Quick checklist
-
-5. Content sections
-- Title block:
-  - “GEA Ground-Team WMS SOP”
-  - Subtitle: “Warehouse execution only”
-- Section A: Working principle
-  - Shopify/WMS is your only working surface
-  - GEA admin manages internal tracking
-  - Do not use the internal admin console
-- Section B: When an order appears
-  - Read the assigned serial
-  - Pick exact unit
-  - Never substitute another unit unless instructed by GEA admin
-- Section C: Shipping
-  - Confirm the assigned serial
-  - Ship through normal WMS flow
-- Section D: Returns
-  - Receive return through normal WMS flow
-  - Check the returned serial
-  - If acceptable, restock
-  - If questionable or damaged, do not restock
-- Section E: Exception handling
-  - Assigned serial missing
-  - Assigned serial cannot be found
-  - Wrong serial returned
-  - Visible damage
-  - Missing stone
-  - Broken clasp
-  - Item cannot be restocked
-  - For every exception: Stop, do not improvise, alert GEA admin.
-
-6. Quick-reference checklist
-- Read assigned serial
-- Pick exact unit
-- Ship through normal WMS flow
-- Receive return
-- Restock if acceptable
-- Do not restock if damaged or questionable
-- Escalate to GEA admin for anything unusual
-
-7. Visual direction
-- Keep the existing GEA editorial style:
-  - warm cream background
-  - chocolate/brown borders and typography
-  - square modules
-  - uppercase micro-labels
-  - serif editorial heading
-- Make it feel like an atelier operations handout, not a software training manual.
-
-8. Suggested layout elements
-- A bordered “Ground Team Only” note near the top
-- A simple linear flow:
-  ```text
-  Order appears
-  → Read assigned serial
-  → Pick exact unit
-  → Ship through normal WMS flow
-  → Receive return
-  → Restock or Do not restock
-  → Escalate to GEA admin if anything is unusual
-  ```
-- A prominent boxed warning:
-  - “Never substitute another unit unless GEA admin instructs you.”
-- A separate boxed exception panel:
-  - “Stop, do not improvise, alert GEA admin.”
-
-9. Deliverable
-- Produce the SOP as a downloadable branded PDF artifact.
-- Keep the copy concise, scannable, and usable on the warehouse floor.
-- Visually QA every page after generation to confirm spacing, readability, hierarchy, and no clipped content before delivery.
-
-10. MVP-simple improvement
-- Include one final footer note:
-  - “This SOP is for ground-team WMS execution only. If anything is unclear, escalate to GEA admin.”
+## Open questions
+- Will retail use the same products/variants as rentals, or separate retail variants? That decides whether a separate collection alone can stop the leak.
