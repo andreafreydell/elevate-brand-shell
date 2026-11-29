@@ -1,6 +1,6 @@
 import { toast } from "sonner";
 
-const SHOPIFY_API_VERSION = '2025-07';
+const SHOPIFY_API_VERSION = '2026-01';
 const SHOPIFY_STORE_PERMANENT_DOMAIN = '1iggem-wc.myshopify.com';
 const SHOPIFY_STOREFRONT_URL = `https://${SHOPIFY_STORE_PERMANENT_DOMAIN}/api/${SHOPIFY_API_VERSION}/graphql.json`;
 const SHOPIFY_STOREFRONT_TOKEN = 'ebe6a5e238f974f053cdf25df7daeebf';
@@ -460,6 +460,7 @@ export const CART_QUERY = `
     cart(id: $id) {
       id totalQuantity checkoutUrl
       cost { subtotalAmount { amount currencyCode } }
+      discountAllocations { discountedAmount { amount currencyCode } }
       lines(first: 250) { edges { node { id quantity
         sellingPlanAllocation { sellingPlan { id } }
         merchandise { ... on ProductVariant { id price { amount currencyCode } } }

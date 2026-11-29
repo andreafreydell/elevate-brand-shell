@@ -4,6 +4,7 @@ import {
   fulfillMembershipLines,
   isExcludedFromRental,
   isRentalLineItem,
+  isRetailLineItem,
   removeCustomerTags,
   ShopifyOrderPaidWebhook,
   ShopifyWmsFieldConfig,
@@ -60,7 +61,9 @@ Deno.serve(async (req) => {
   // "pick your pieces" email — they are picking right now, in this order.
   let pilot = null;
   try {
-    pilot = await handlePilotCodeOrder(supabase, order);
+    pilot = lineItems.length > 0 && lineItems.every(isRetailLineItem)
+      ? { handled: false }
+      : await handlePilotCodeOrder(supabase, order);
     if (pilot.error) console.error("Pilot-code handling error:", pilot.error);
   } catch (pilotError) {
     console.error("Pilot-code handling threw:", pilotError);

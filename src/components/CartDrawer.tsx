@@ -6,7 +6,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTr
 import { ShoppingCart, Minus, Plus, Trash2, Loader2 } from "lucide-react";
 import { useCartStore } from "@/stores/cartStore";
 import { toast } from "sonner";
-import { retailTotalCents, money, isRetailJewelry } from "@/lib/retailOffer";
+import { retailTotalCents, retailCartQuote, money, isRetailJewelry } from "@/lib/retailOffer";
 
 
 
@@ -24,7 +24,7 @@ export const CartDrawer = () => {
   const handleCheckout = async () => {
     await syncCart();
     const state=useCartStore.getState();
-    if(state.checkoutCurrency!=='USD'||state.checkoutSubtotalCents!==offerTotalCents){
+    if(state.checkoutCurrency!=='USD'||state.checkoutSubtotalCents!==retailCartQuote(state.items)){
       toast.error('We could not confirm this offer in checkout. Please contact GEA before paying.'); return;
     }
     const checkoutUrl=getCheckoutUrl();
@@ -76,15 +76,15 @@ export const CartDrawer = () => {
                         <p className="text-sm font-medium mt-2">{isRetailJewelry(item.product)?'$39.95':`${item.price.currencyCode} ${Number(item.price.amount).toFixed(2)}`}<span className="block text-[10px] text-muted-foreground">Bundle savings shown below</span></p>
                       </div>
                       <div className="flex flex-col items-end gap-3 flex-shrink-0">
-                        <button className="p-1 hover:bg-accent transition-colors" onClick={() => removeItem(item.cartKey)}>
+                        <button disabled={isLoading || isSyncing} className="p-1 hover:bg-accent transition-colors disabled:opacity-40" onClick={() => removeItem(item.cartKey)}>
                           <Trash2 className="h-3.5 w-3.5" />
                         </button>
                         <div className="flex items-center border border-border">
-                          <button className="p-1.5 hover:bg-accent transition-colors" onClick={() => updateQuantity(item.cartKey, item.quantity - 1)}>
+                          <button disabled={isLoading || isSyncing} className="p-1.5 hover:bg-accent transition-colors disabled:opacity-40" onClick={() => updateQuantity(item.cartKey, item.quantity - 1)}>
                             <Minus className="h-3 w-3" />
                           </button>
                           <span className="w-8 text-center text-xs">{item.quantity}</span>
-                          <button className="p-1.5 hover:bg-accent transition-colors" onClick={() => updateQuantity(item.cartKey, item.quantity + 1)}>
+                          <button disabled={isLoading || isSyncing} className="p-1.5 hover:bg-accent transition-colors disabled:opacity-40" onClick={() => updateQuantity(item.cartKey, item.quantity + 1)}>
                             <Plus className="h-3 w-3" />
                           </button>
                         </div>

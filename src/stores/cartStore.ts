@@ -1,4 +1,5 @@
 import { toast } from 'sonner';
+import { matchesRetailCart } from '@/lib/retailOffer';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import {
@@ -38,7 +39,7 @@ interface CartStore {
   updateQuantity: (cartKey: string, quantity: number) => Promise<void>;
   removeItem: (cartKey: string) => Promise<void>;
   clearCart: () => void;
-  syncCart: () => Promise<void>;
+  syncCart: (force?: boolean) => Promise<void>;
   getCheckoutUrl: () => string | null;
 }
 
@@ -68,6 +69,8 @@ export const useCartStore = create<CartStore>()(
       isSyncing: false,
 
       addItem: async (item) => {
+        if(get().isLoading || get().isSyncing) throw new Error('Please wait for your bag to finish updating.');
+        item = {...item, sellingPlanId:null, attributes:[...(item.attributes || []).filter(a=>a.key!=='gea_purchase_mode'),{key:'gea_purchase_mode',value:'retail'}]};
         const { items, cartId, clearCart } = get();
         const cartKey = buildCartKey(item);
         const existingItem = items.find(i => i.cartKey === cartKey);
@@ -115,7 +118,7 @@ export const useCartStore = create<CartStore>()(
               throw new Error('Your bag expired. Please add the piece again.');
             } else { throw new Error('Could not add this piece. Please try again.'); }
           }
-          await get().syncCart();
+          await get().syncCart(true);
         } catch (error) {
           console.error('Failed to add item:', error);
           throw error;
@@ -125,6 +128,7 @@ export const useCartStore = create<CartStore>()(
       },
 
       updateQuantity: async (cartKey, quantity) => {
+        if(get().isLoading || get().isSyncing) return;
         if (quantity <= 0) { await get().removeItem(cartKey); return; }
         const { items, cartId, clearCart } = get();
         const item = items.find(i => i.cartKey === cartKey);
@@ -138,8 +142,8 @@ export const useCartStore = create<CartStore>()(
           });
           if (result.success) {
             set({ items: get().items.map(i => i.cartKey === cartKey ? { ...i, quantity } : i), checkoutSubtotalCents: null });
-            await get().syncCart();
-          } else if (result.cartNotFound) { clearCart(); }
+            await get().syncCart(true);
+          } else if (result.cartNotFound) { clearCart(); } else { throw new Error('Your bag could not be updated.'); }
         } catch (error) {
           console.error('Failed to update quantity:', error);
           toast.error('Your bag could not be updated. Please try again.');
@@ -149,6 +153,7 @@ export const useCartStore = create<CartStore>()(
       },
 
       removeItem: async (cartKey) => {
+        if(get().isLoading || get().isSyncing) return;
         const { items, cartId, clearCart } = get();
         const item = items.find(i => i.cartKey === cartKey);
         if (!item?.lineId || !cartId) return;
@@ -159,8 +164,8 @@ export const useCartStore = create<CartStore>()(
           if (result.success) {
             const newItems = get().items.filter(i => i.cartKey !== cartKey);
             newItems.length === 0 ? clearCart() : set({ items: newItems, checkoutSubtotalCents: null });
-            if(newItems.length) await get().syncCart();
-          } else if (result.cartNotFound) { clearCart(); }
+            if(newItems.length) await get().syncCart(true);
+          } else if (result.cartNotFound) { clearCart(); } else { throw new Error('Your bag could not be updated.'); }
         } catch (error) {
           console.error('Failed to remove item:', error);
           toast.error('This piece could not be removed. Please try again.');
@@ -172,9 +177,9 @@ export const useCartStore = create<CartStore>()(
       clearCart: () => set({ items: [], cartId: null, checkoutUrl: null, checkoutSubtotalCents: null, checkoutCurrency: null }),
       getCheckoutUrl: () => get().checkoutUrl,
 
-      syncCart: async () => {
+      syncCart: async (force = false) => {
         const { cartId, isSyncing, clearCart } = get();
-        if (!cartId || isSyncing) return;
+        if (!cartId || isSyncing || (get().isLoading && !force)) return;
 
         set({ isSyncing: true });
         try {
@@ -187,10 +192,10 @@ export const useCartStore = create<CartStore>()(
             const line = lines.find((line: {id:string})=>line.id===item.lineId);
             return line ? {...item, quantity:line.quantity, price:line.merchandise.price} : item;
           });
-          const represented=items.reduce((n,item)=>n+item.quantity,0)===cart.totalQuantity;
+          const represented=matchesRetailCart(items, lines, cart.totalQuantity);
           const hasSellingPlan=lines.some((line:{sellingPlanAllocation?:unknown})=>Boolean(line.sellingPlanAllocation));
           set({ items, checkoutUrl:cart.checkoutUrl || get().checkoutUrl,
-            checkoutSubtotalCents:represented && !hasSellingPlan ? Math.round(Number(cart.cost?.subtotalAmount?.amount)*100) : null,
+            checkoutSubtotalCents:represented && !hasSellingPlan && Number.isFinite(Number(cart.cost?.subtotalAmount?.amount)) ? Math.round(Number(cart.cost?.subtotalAmount?.amount)*100) - (cart.discountAllocations || []).reduce((sum:number,d:{discountedAmount:{amount:string}})=>sum+Math.round(Number(d.discountedAmount.amount)*100),0) : null,
             checkoutCurrency:cart.cost?.subtotalAmount?.currencyCode || null });
         } catch (error) {
           console.error('Failed to sync cart:', error);

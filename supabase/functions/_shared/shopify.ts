@@ -120,7 +120,13 @@ export const NON_RENTAL_VARIANT_IDS = new Set<string>([
   "48466377736292", // gift item
 ]);
 
+/** Explicit retail lines must never create legacy rental reservations. */
+export function isRetailLineItem(lineItem: ShopifyWebhookLineItem) {
+  return Boolean(lineItem.properties?.some(property => property.name === "gea_purchase_mode" && property.value === "retail"));
+}
+
 export function isExcludedFromRental(lineItem: ShopifyWebhookLineItem) {
+  if (isRetailLineItem(lineItem)) return true;
   const vid = lineItem.variant_id != null ? String(lineItem.variant_id) : null;
   return vid != null && NON_RENTAL_VARIANT_IDS.has(vid);
 }

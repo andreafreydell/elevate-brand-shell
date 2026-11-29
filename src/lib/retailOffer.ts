@@ -12,3 +12,12 @@ export const money=(cents:number)=>new Intl.NumberFormat("en-US",{style:"currenc
 export function isRetailJewelry(product:{node:{productType?:string}}):boolean {
  return /^(earrings?|necklaces?|rings?|bracelets?|charms?|pendants?|anklets?|brooch(?:es)?|watch(?:es)?)$/i.test(product.node.productType?.trim().replace(/[.]+$/,"")||"");
 }
+
+export function retailCartQuote(items:ReadonlyArray<{product:{node:{productType?:string}};quantity:number;price:{amount:string}}>):number {
+ const q=items.filter(i=>isRetailJewelry(i.product)).reduce((n,i)=>n+i.quantity,0);
+ return retailTotalCents(q)+items.filter(i=>!isRetailJewelry(i.product)).reduce((n,i)=>n+Math.round(Number(i.price.amount)*100)*i.quantity,0);
+}
+export function matchesRetailCart(items:ReadonlyArray<{lineId:string|null;variantId:string;quantity:number}>,lines:ReadonlyArray<{id:string;quantity:number;merchandise:{id:string};sellingPlanAllocation?:unknown}>,totalQuantity:number):boolean {
+ if(items.length!==lines.length || new Set(lines.map(l=>l.id)).size!==lines.length) return false;
+ return items.reduce((n,i)=>n+i.quantity,0)===totalQuantity && items.every(i=>lines.some(l=>l.id===i.lineId && l.merchandise.id===i.variantId && l.quantity===i.quantity && !l.sellingPlanAllocation));
+}
