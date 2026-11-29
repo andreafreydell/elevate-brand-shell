@@ -395,9 +395,9 @@ const ProductDetail = () => {
                   </>
                 )}
               </div>
-              <p className="text-[10px] tracking-[0.15em] font-sans text-muted-foreground mb-4 md:mb-6">
+              {isRetailJewelry({node:product}) && <p className="text-[10px] tracking-[0.15em] font-sans text-muted-foreground mb-4 md:mb-6">
                 5 pieces $79.95 · 10 pieces $119.95 · Mix eligible pieces
-              </p>
+              </p>}
 
               {product.options.length > 0 && product.options[0].name !== "Title" && (
                 <div className="space-y-4 mb-6">
@@ -668,11 +668,11 @@ const ProductDetail = () => {
 
         <WavyDivider className="my-0" />
 
-        <AnimateIn delay={0.3}>
+        {isRetailJewelry({node:product}) && <AnimateIn delay={0.3}>
           <div className="border border-border">
             <OfferUnit variant="compact" />
           </div>
-        </AnimateIn>
+        </AnimateIn>}
 
         <AnimateIn delay={0.35}>
           <div className="border-x border-b border-border p-4 md:p-12 flex flex-col md:flex-row items-center justify-between gap-4 md:gap-6">

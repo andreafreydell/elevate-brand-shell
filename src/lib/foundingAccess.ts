@@ -5,15 +5,14 @@ const KLAVIYO_COMPANY_ID = "VXe57M";
 const KLAVIYO_LIST_ID = "RE3YJQ"; // "New Chapter Members"
 
 /**
- * Subscribe an email to the Klaviyo welcome list. Fire-and-forget:
- * never throws, never blocks the visitor's experience.
+ * Subscribe an email and confirm acceptance before showing success.
  */
-const subscribeToKlaviyo = (email: string, source: string, firstName?: string) => {
+const subscribeToKlaviyo = async (email: string, source: string, firstName?: string) => {
   try {
     const profileAttributes: Record<string, unknown> = { email };
     if (firstName) profileAttributes.first_name = firstName;
 
-    void fetch(
+    const response = await fetch(
       `https://a.klaviyo.com/client/subscriptions/?company_id=${KLAVIYO_COMPANY_ID}`,
       {
         method: "POST",
@@ -29,9 +28,10 @@ const subscribeToKlaviyo = (email: string, source: string, firstName?: string) =
           },
         }),
       },
-    ).catch(() => undefined);
+    );
+    return response.ok;
   } catch {
-    // Never let marketing plumbing break the site.
+    return false;
   }
 };
 
@@ -100,7 +100,8 @@ export const saveFoundingAccessEmail = async (
 
   // Klaviyo is the source of truth for the founding-access waitlist: the welcome
   // flow reaches every captured email. Endpoint is idempotent for repeat subscribes.
-  subscribeToKlaviyo(normalizedEmail, source, firstName);
+  const subscribed = await subscribeToKlaviyo(normalizedEmail, source, firstName);
+  if (!subscribed) return { success: false, error: "We could not save your email. Please try again." };
 
   markFoundingAccessCaptured();
   return { success: true };

@@ -206,7 +206,8 @@ export const useCartStore = create<CartStore>()(
       },
     }),
     {
-      name: 'gea-cart',
+      // Keep old rental carts intact in storage; retail starts with a fresh marked cart.
+      name: 'gea-retail-cart-v1',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ items: state.items, cartId: state.cartId, checkoutUrl: state.checkoutUrl }),
     }
