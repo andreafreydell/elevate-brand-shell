@@ -37,17 +37,19 @@ export const EmailCapturePopup = () => {
     setLoading(true);
     setError("");
 
-    const result = await saveFoundingAccessEmail(email, `popup:${pathname}`);
-    window.location.href = `/next-chapter/index.html?email=${encodeURIComponent(email)}`;
-
-    if (result.success) {
+    try {
+      const result = await saveFoundingAccessEmail(email, `popup:${pathname}`);
+      if (!result.success) {
+        setError(result.error ?? "Something went wrong. Please try again.");
+        return;
+      }
       setSubmitted(true);
-      setEmail("");
-    } else {
-      setError(result.error ?? "Something went wrong. Please try again.");
+      window.location.href = `/next-chapter/index.html?email=${encodeURIComponent(email.trim())}`;
+    } catch {
+      setError("Something went wrong. Please try again.");
+    } finally {
+      setLoading(false);
     }
-
-    setLoading(false);
   };
 
   const handleOpenChange = (nextOpen: boolean) => {
@@ -78,7 +80,7 @@ export const EmailCapturePopup = () => {
             The Next Chapter invitation
           </DialogPrimitive.Title>
           <DialogPrimitive.Description className="sr-only">
-            Enter your email to write your new chapter — a free notebook about you, before you ever join.
+            Enter your email to write your new chapter — a free notebook about you.
           </DialogPrimitive.Description>
 
           <DialogPrimitive.Close
@@ -122,6 +124,7 @@ export const EmailCapturePopup = () => {
               <form onSubmit={handleSubmit} className="mt-8">
                 <input
                   type="email"
+                  required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
                   placeholder="Email address"

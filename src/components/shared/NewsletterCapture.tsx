@@ -8,33 +8,49 @@ export const NewsletterCapture = () => {
   const [email, setEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [monthlyRequested, setMonthlyRequested] = useState(false);
+  const [error, setError] = useState("");
 
   const handleMonthly = async () => {
-    if (!email) return;
+    setError("");
+    if (!email.trim()) {
+      setError("Please enter your email address above.");
+      return;
+    }
     setLoading(true);
     try {
-      await saveFoundingAccessEmail(email, "next-chapter-monthly", name || undefined);
+      const result = await saveFoundingAccessEmail(email, "next-chapter-monthly", name.trim() || undefined);
+      if (!result.success) {
+        setError(result.error ?? "Something went wrong. Please try again.");
+        return;
+      }
+      setMonthlyRequested(true);
     } catch {
-      // non-blocking
+      setError("Something went wrong. Please try again.");
     } finally {
       setLoading(false);
-      setMonthlyRequested(true);
     }
   };
 
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (!email || !name) return;
+    setError("");
+    if (!email.trim() || !name.trim()) {
+      setError("Please enter your first name and email address.");
+      return;
+    }
 
     setLoading(true);
     try {
-      const result = await saveFoundingAccessEmail(email, "next-chapter", name);
-      if (!result.success) throw new Error(result.error);
+      const result = await saveFoundingAccessEmail(email, "next-chapter", name.trim());
+      if (!result.success) {
+        setError(result.error ?? "Something went wrong. Please try again.");
+        return;
+      }
+      window.location.href = `/next-chapter/index.html?name=${encodeURIComponent(name.trim())}&email=${encodeURIComponent(email.trim())}`;
     } catch {
-      // Capture failure shouldn't block the experience.
+      setError("Something went wrong. Please try again.");
     } finally {
-      // Start The Next Chapter with their identity in hand.
-      window.location.href = `/next-chapter/index.html?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}`;
+      setLoading(false);
     }
   };
 
@@ -71,7 +87,7 @@ export const NewsletterCapture = () => {
             note gets read. By your stylist: GEA's founder and a hopeless jewelry expert.
           </p>
           <p className="text-[12px] font-sans mb-8 leading-relaxed max-w-[460px] mx-auto font-medium text-foreground">
-            About you, not about us. No two members read the same notebook.
+            About you, not about us. No two women read the same notebook.
           </p>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-3 max-w-[440px] mx-auto">
@@ -102,6 +118,7 @@ export const NewsletterCapture = () => {
               </button>
             </div>
           </form>
+          {error && <p role="alert" className="mt-3 text-[11px] font-sans text-destructive">{error}</p>}
           {monthlyRequested ? (
             <p
               className="mt-5 text-[1.15rem]"

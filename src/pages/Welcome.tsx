@@ -11,12 +11,12 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useCustomerAuth } from "@/contexts/CustomerAuthContext";
+import { useMemberEntitlement } from "@/hooks/useMemberEntitlement";
 
-// Members landing shown right after enrollment / first purchase. NOT the public
-// landing page — this is the warm "you're in" moment: confirm the account, let
-// signed-in members set a password, and push them straight into browsing.
+// Account recovery and legacy-member welcome share this page.
 const Welcome = () => {
   const { isSignedIn, user, loading } = useCustomerAuth();
+  const { memberActive, isEntitled, freeLeft } = useMemberEntitlement();
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [saving, setSaving] = useState(false);
@@ -55,16 +55,16 @@ const Welcome = () => {
             Welcome to GEA
           </p>
           <h1 className="mb-5 font-serif text-4xl font-medium tracking-[-0.01em] text-[hsl(36,33%,93%)] md:text-5xl">
-            You’re active{" "}
+            {memberActive ? "Welcome back" : "Your GEA account"}{" "}
             <ScribbleUnderline color="var(--brass)" delay={0.4}>
               ✿
             </ScribbleUnderline>
           </h1>
           <p className="mx-auto max-w-[460px] font-sans text-[14px] leading-relaxed text-[hsl(36,20%,80%)]">
             {email ? (
-              <>Your account was created under <span className="text-[hsl(36,33%,93%)]">{email}</span>.</>
+              <>You’re signed in as <span className="text-[hsl(36,33%,93%)]">{email}</span>.</>
             ) : (
-              <>Your membership account is ready.</>
+              <>Sign in to manage your account and saved pieces.</>
             )}
           </p>
         </div>
@@ -126,11 +126,14 @@ const Welcome = () => {
 
         <div className="text-center">
           <Link to="/browse" className="btn-gea">
-            Pick Your Pieces
+            {memberActive ? "Pick Your Pieces" : "Explore the Collection"}
           </Link>
           <p className="mx-auto mt-6 max-w-[420px] font-sans text-[12px] leading-relaxed text-muted-foreground">
-            Your included pieces check out at <span className="font-medium text-foreground">$0</span> — just like a
-            regular order.
+            {isEntitled && freeLeft > 0 ? (
+              <>Your {freeLeft} included piece{freeLeft === 1 ? "" : "s"} can check out at <span className="font-medium text-foreground">$0</span> within your current membership allowance.</>
+            ) : (
+              <>Save your favorites, find a personal gift, or build a stack of your own.</>
+            )}
           </p>
         </div>
       </section>

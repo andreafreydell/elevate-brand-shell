@@ -64,7 +64,8 @@ const dashboardSections = [
 ];
 
 const Account = () => {
-  const { isSignedIn, openAuthModal } = useCustomerAuth();
+  const { isSignedIn, profile, openAuthModal } = useCustomerAuth();
+  const isLegacyMember = isSignedIn && profile?.membership_status === "active";
   return (
     <PageLayout>
       <section className="relative overflow-hidden bg-[hsl(28,22%,34%)]">
@@ -78,8 +79,9 @@ const Account = () => {
             Your Account
           </h1>
           <p className="mx-auto max-w-[440px] font-sans text-[13px] text-[hsl(36,20%,75%)]">
-            Manage your access, track shipments, adjust preferences, and keep
-            the pieces you love.
+            {isLegacyMember
+              ? "Manage your access, track shipments, and keep the pieces you love."
+              : "Save the pieces you love and organise them into your own Occasions."}
           </p>
         </div>
       </section>
@@ -88,7 +90,7 @@ const Account = () => {
 
       {isSignedIn ? (
         <div className="pt-12">
-          <CurrentCycleCard />
+          {isLegacyMember && <CurrentCycleCard />}
           <OccasionsSection />
         </div>
       ) : (
@@ -108,6 +110,7 @@ const Account = () => {
         </section>
       )}
 
+      {isLegacyMember && <>
       <SectionHeading heading="Dashboard Modules" />
       <section className="mx-auto max-w-[1440px] px-5 pb-16 sm:px-6 md:px-12 lg:px-16">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -138,6 +141,7 @@ const Account = () => {
           </p>
         </div>
       </section>
+      </>}
 
       <DiamondChainBorder className="mx-auto max-w-[1440px] px-5 sm:px-6 md:px-12 lg:px-16" />
 
@@ -148,16 +152,16 @@ const Account = () => {
           <AnimateIn variant="fadeUp" duration={0.5}>
             <HandDrawnFrame strokeColor="hsl(var(--foreground))">
               <h2 className="mb-4 font-serif text-2xl font-medium uppercase tracking-[0.06em] md:text-3xl">
-                Not a Member{" "}
+                {isLegacyMember ? "Your Next" : "Make It"}{" "}
                 <ScribbleUnderline color="var(--brass)" delay={0.4}>
-                  Yet?
+                  {isLegacyMember ? "Selection" : "Personal"}
                 </ScribbleUnderline>
               </h2>
               <p className="mb-8 font-sans text-[12px] text-muted-foreground">
-                Your access is waiting.
+                {isLegacyMember ? "Your existing membership service is here." : "A personal gift. A fuller stack. Find the pieces that feel like you."}
               </p>
-              <Link to="/how-it-works" className="btn-gea">
-                See Membership
+              <Link to={isLegacyMember ? "/returns" : "/browse?mode=stack"} className="btn-gea">
+                {isLegacyMember ? "Return Shipment" : "Build Your Stack"}
               </Link>
             </HandDrawnFrame>
           </AnimateIn>
