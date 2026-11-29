@@ -1,4 +1,5 @@
 import { storefrontApiRequest, type ShopifyProduct } from "@/lib/shopify";
+import { isRetailJewelry } from "@/lib/retailOffer";
 
 export type CatalogProduct = ShopifyProduct & {
   node: ShopifyProduct["node"] & { availableForSale?: boolean };
@@ -6,29 +7,17 @@ export type CatalogProduct = ShopifyProduct & {
 
 // No verified collection-year field is available. Do not label or filter this
 // catalog as "2026" until an authoritative field and values are confirmed.
-export const CATALOG_ELIGIBILITY_CONFIG = {
-  yearField: null,
-  jewelryKinds: [
-    "earring", "ear cuff", "necklace", "bracelet", "bangle", "cuff", "ring",
-    "charm", "pendant", "anklet", "brooch", "watch", "chain", "jewelry", "jewellery",
-  ],
-} as const;
+export const CATALOG_ELIGIBILITY_CONFIG = { yearField: null } as const;
 
 export function isEligibleJewelry(product: ShopifyProduct): boolean {
-  return isEligibleCatalogProduct(product as CatalogProduct);
+  const catalogProduct = product as CatalogProduct;
+  const available = catalogProduct.node.availableForSale ??
+    product.node.variants.edges.some(({ node }) => node.availableForSale);
+  return available && isRetailJewelry(product);
 }
 
 export function isEligibleCatalogProduct(product: CatalogProduct): boolean {
-  const available = product.node.availableForSale ??
-    product.node.variants.edges.some(({ node }) => node.availableForSale);
-  if (!available) return false;
-
-  const itemType = product.node.metafields?.find((field) => field?.key === "item_type")?.value ?? "";
-  const kinds = `${product.node.productType ?? ""} ${itemType}`.toLowerCase();
-  if (/\b(strap|gift card|membership|hair|sunglasses?)\b/.test(kinds)) return false;
-  return CATALOG_ELIGIBILITY_CONFIG.jewelryKinds.some((kind) =>
-    new RegExp(`\\b${kind}(?:s|es)?\\b`, "i").test(kinds),
-  );
+  return isEligibleJewelry(product);
 }
 
 // Keep card data intact and ask for product-level availability: the first

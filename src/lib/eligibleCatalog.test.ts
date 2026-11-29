@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
+import { isRetailJewelry } from "./retailOffer";
 import { isEligibleJewelry, loadEligibleCatalog, type CatalogProduct } from "./eligibleCatalog";
 import { getCatalogStyles, matchesProductStyle, parseStyleValues } from "./discoveryStyles";
 
@@ -22,6 +23,12 @@ describe("discovery eligibility", () => {
     expect(isEligibleJewelry(piece("d", { productType: "Sunglasses" }))).toBe(false);
     expect(isEligibleJewelry(piece("e", { productType: "Watch strap" }))).toBe(false);
     expect(isEligibleJewelry(piece("f", { productType: "Hair clip" }))).toBe(false);
+  });
+  it("uses the same jewelry scope as retail pricing, never style or item_type", () => {
+    for (const productType of ["Earrings", "ring.", "bracelet.", "Watch", "bands.", "Bangle", "Chain", "Sunglasses", "Gift Card"]) {
+      const product = piece(productType, { productType, metafields: [{ key: "item_type", value: "Necklace" }] });
+      expect(isEligibleJewelry(product)).toBe(isRetailJewelry(product));
+    }
   });
   it("uses product availability when the first variant is sold out", () => {
     const product = piece("a");
