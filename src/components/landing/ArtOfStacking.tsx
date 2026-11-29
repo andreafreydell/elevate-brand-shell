@@ -43,7 +43,7 @@ export const ArtOfStacking = () => (
                 className="mt-2.5 md:mt-3 inline-block font-sans text-[10px] md:text-[11px] tracking-[0.14em] uppercase border-b pb-0.5"
                 style={{ color: "var(--poppy-deep)", borderColor: "var(--poppy)" }}
               >
-                Rent {c.label} →
+                Shop {c.label} →
               </span>
             </div>
           </Link>

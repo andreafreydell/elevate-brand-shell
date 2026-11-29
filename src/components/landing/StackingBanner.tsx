@@ -108,7 +108,7 @@ export const StackingBanner = () => {
           <Link
             key={`${b.png}-${i}`}
             to={b.href}
-            aria-label="Rent this look"
+            aria-label="Shop this look"
             className="group block shrink-0"
             tabIndex={i < ordered.length ? 0 : -1}
           >

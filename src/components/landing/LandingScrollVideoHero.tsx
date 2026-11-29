@@ -1,92 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { MEMBERSHIP_CHECKOUT_URLS } from "@/lib/membershipCheckout";
-import {
-  Ban,
-  CalendarPlus,
-  Check,
-  Hand,
-  Heart,
-  Package,
-  RefreshCw,
-  Shield,
-  Sparkles,
-  Truck,
-  Gift,
-} from "lucide-react";
+import { Check, Gift, Heart, Sparkles } from "lucide-react";
 import { ScribbleUnderline } from "@/components/craft/ScribbleUnderline";
-import { ScriptNumber } from "@/components/craft/ScriptNumber";
-import { TrustStrip } from "@/components/shared/TrustStrip";
 
 const steps = [
-  {
-    number: "01",
-    title: "Choose",
-    description: "Pick the pieces that speak to your moment from the full vault.",
-    icon: Hand,
-  },
-  {
-    number: "02",
-    title: "Receive",
-    description: "It arrives in 2–5 days, sealed — with a little gift inside, every time.",
-    icon: Package,
-  },
-  {
-    number: "03",
-    title: "Wear",
-    description: "Wear them everywhere — the event, the meeting, the everyday.",
-    icon: Sparkles,
-  },
-  {
-    number: "04",
-    title: "Keep",
-    description: "Keep 1 to 3 each cycle, included. Love an extra? Keep it for 60% off list.",
-    icon: Heart,
-  },
-  {
-    number: "05",
-    title: "Refresh",
-    description: "Return the rest. Your next code arrives by email and unlocks your next set.",
-    icon: RefreshCw,
-  },
+  { number: "01", title: "Find her style", description: "Start with the shapes, colors, and little details she already loves." },
+  { number: "02", title: "Make your mix", description: "Choose 1, 5, or 10 eligible pieces. Every selection is your own." },
+  { number: "03", title: "Give, wear, enjoy", description: "Each piece arrives in a soft velvet pouch, with one signature bag per order." },
 ];
-
-const tiers = [
-  {
-    name: "Seed Membership",
-    label: "3 Pieces",
-    price: "$35",
-    was: "$55",
-    detail: "3 rentals per cycle.",
-    keep: 1,
-    highlighted: false,
-  },
-  {
-    name: "Blossom Membership",
-    label: "6 Pieces",
-    price: "$65",
-    was: "$100",
-    detail: "6 rentals per cycle.",
-    keep: 2,
-    highlighted: false,
-  },
-  {
-    name: "Garden Membership",
-    label: "10 Pieces",
-    price: "$85",
-    was: "$130",
-    detail: "10 rentals per cycle.",
-    keep: 3,
-    highlighted: true,
-  },
+const offers = [
+  { name: "One Perfect Piece", label: "1 Piece", price: "$39.95", perPiece: "$39.95 per piece", detail: "A thoughtful gift, or the piece your stack is missing.", route: "/browse?mode=gift", highlighted: false },
+  { name: "A Fuller Stack", label: "5 Pieces", price: "$79.95", perPiece: "$15.99 per piece", detail: "A few for her, a few for you. Make your own mix.", route: "/browse?mode=stack", highlighted: false },
+  { name: "Room to Play", label: "10 Pieces", price: "$119.95", perPiece: "about $12 per piece", detail: "More layers, more possibilities. Our best value.", route: "/browse?mode=stack", highlighted: true },
 ];
-
 const assurances = [
-  { icon: Shield, text: "Sanitized & Sealed" },
-  { icon: Truck, text: "Free Shipping Both Ways" },
-  { icon: Ban, text: "Cancel Anytime" },
-  { icon: CalendarPlus, text: "One 30-Day Cycle" },
-  { icon: Gift, text: "A Gift Every Delivery" },
+  { icon: Gift, text: "Thoughtful Gifts" },
+  { icon: Sparkles, text: "Your Own Mix" },
+  { icon: Heart, text: "Yours to Keep" },
 ];
 
 // TEST BRANCH (flowers-hero-video-test): the tall 9:16 "flowers gently turn" clip.
@@ -244,34 +174,35 @@ export const LandingScrollVideoHero = () => {
         <section className="mx-auto flex min-h-screen max-w-[760px] flex-col items-center justify-center py-24 text-center">
           <div className={`${scrim} px-6 py-8 md:px-10 md:py-10`}>
             <p className="mb-4 font-sans text-[10px] uppercase tracking-[0.4em] text-foreground md:mb-7">
-              Jewelry Membership for Women in Bloom
+              Jewelry for Giving &amp; Keeping
             </p>
             <h1 className="hero-display mb-4 whitespace-pre-line text-foreground md:mb-6">
-              Wear Who{"\n"}
+              Something beautiful for her.{"\n"}
+              A fuller stack for you.{"\n"}
               <ScribbleUnderline color="var(--brass)" delay={0.2}>
-                You're Becoming.
+                Quality worth keeping.
               </ScribbleUnderline>
             </h1>
             <p className="mx-auto mb-6 max-w-[440px] font-sans text-[12px] leading-relaxed text-foreground md:text-[13px]">
-              High-design jewelry you access, not own.
+              Thoughtful gifts that suit her style. More ways to wear yours, without overspending.
             </p>
             <p className="mx-auto mb-7 max-w-[460px] text-[1.3rem] md:text-[1.5rem]" style={{ fontFamily: "var(--font-script)", color: "var(--poppy-deep)" }}>
-              wear more. try everything. keep becoming ✿
+              her style. your stack. all yours ✿
             </p>
-            <Link
-              to="/browse"
-              className="inline-block border px-8 py-3 font-sans text-[10px] uppercase tracking-[0.2em] text-[#faf4e8] transition-transform hover:-translate-y-0.5 md:px-10 md:py-3.5 md:text-[11px]"
-              style={{ background: "var(--poppy)", borderColor: "var(--poppy-deep)", boxShadow: "4px 4px 0 hsl(30 12% 10% / 0.45)" }}
-            >
-              Browse the Collection ✿
-            </Link>
+            <div className="flex flex-wrap items-center justify-center gap-4">
+              <Link to="/browse?mode=gift" className="inline-block border px-8 py-3 font-sans text-[10px] uppercase tracking-[0.2em] text-[#faf4e8] transition-transform hover:-translate-y-0.5 md:px-10 md:py-3.5 md:text-[11px]" style={{ background: "var(--poppy)", borderColor: "var(--poppy-deep)", boxShadow: "4px 4px 0 hsl(30 12% 10% / 0.45)" }}>
+                Find Her Style
+              </Link>
+              <Link to="/browse?mode=stack" className="inline-block border-b border-foreground/40 pb-1 font-sans text-[10px] uppercase tracking-[0.2em] text-foreground transition-opacity hover:opacity-75 md:text-[11px]">
+                Build Your Stack
+              </Link>
+            </div>
             <p className="mx-auto mt-5 max-w-[440px] font-sans text-[11px] leading-relaxed text-foreground md:text-[12px]">
-              Founding price from $35/mo · rent 3, 6, or 10 · keep 1 to 3 · <span className="text-foreground">yours for life</span>.
+              1 for $39.95 · 5 for $79.95 · 10 for $119.95
             </p>
-            <TrustStrip
-              variant="compact"
-              className="mt-4 text-foreground [&_*]:text-foreground"
-            />
+            <p className="mx-auto mt-3 max-w-[440px] font-sans text-[10px] leading-relaxed text-foreground">
+              Mix any eligible jewelry from the 2026 collection.
+            </p>
           </div>
         </section>
 
@@ -284,7 +215,7 @@ export const LandingScrollVideoHero = () => {
               How It Works
             </h2>
             <p className="mt-2 text-[1.25rem]" style={{ fontFamily: "var(--font-script)", color: "var(--poppy-deep)" }}>
-              five little steps, zero burden ✿
+              a little thought goes a long way ✿
             </p>
           </div>
           <ol className={`mx-auto grid max-w-[600px] gap-3 px-6 py-6 md:gap-3.5 ${scrim}`}>
@@ -305,10 +236,10 @@ export const LandingScrollVideoHero = () => {
           </ol>
           <div className="mt-7 text-center">
             <Link
-              to="/how-it-works"
+              to="/browse?mode=stack"
               className="inline-block border-b border-foreground/40 pb-1 font-sans text-[10px] uppercase tracking-[0.25em] text-foreground/80 transition-opacity hover:opacity-75 md:text-[11px]"
             >
-              Learn More ✿
+              Build Your Stack
             </Link>
           </div>
         </section>
@@ -316,67 +247,65 @@ export const LandingScrollVideoHero = () => {
         <section className="mx-auto max-w-[1040px] py-12 md:py-16">
           <div className={`mx-auto mb-8 block w-full max-w-[640px] px-6 py-6 text-center ${scrim}`}>
             <p className="mb-3 font-sans text-[10px] uppercase tracking-[0.35em] text-foreground">
-              Membership <span aria-hidden="true" style={{ color: "var(--poppy-deep)" }}>✿</span>
+              Your Selection <span aria-hidden="true" style={{ color: "var(--poppy-deep)" }}>✿</span>
             </p>
             <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-foreground md:text-4xl">
-              Your Tier of Access
+              Choose Your Mix
             </h2>
             <p className="mt-2 text-[1.25rem]" style={{ fontFamily: "var(--font-script)", color: "var(--poppy-deep)" }}>
-              founding pricing — locked in for life ✿
+              the fuller the stack, the sweeter the price ✿
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {tiers.map((tier) => (
-              <a
-                key={tier.name}
-                href={MEMBERSHIP_CHECKOUT_URLS[tier.name] ?? "/how-it-works#tiers"}
+            {offers.map((offer) => (
+              <Link
+                key={offer.name}
+                to={offer.route}
                 className={`group relative block p-6 shadow-[0_18px_50px_hsl(30_12%_10%_/_0.14)] transition-transform hover:-translate-y-1 md:p-8 ${
-                  tier.highlighted ? "border border-dashed bg-foreground text-background" : "card-frosted text-foreground"
+                  offer.highlighted ? "border border-dashed bg-foreground text-background" : "card-frosted text-foreground"
                 }`}
-                style={tier.highlighted ? { borderColor: "var(--poppy)" } : undefined}
+                style={offer.highlighted ? { borderColor: "var(--poppy)" } : undefined}
               >
-                {tier.highlighted && (
+                {offer.highlighted && (
                   <span
                     className="absolute -top-4 left-6 inline-block border border-dashed px-3 py-0.5 text-[1rem]"
                     style={{ fontFamily: "var(--font-script)", color: "var(--poppy-deep)", background: "var(--rose-soft)", borderColor: "var(--poppy)", transform: "rotate(-2deg)" }}
                   >
-                    most loved ✿
+                    best value ✿
                   </span>
                 )}
                 <div className="mb-4 flex items-start justify-between gap-4">
                   <div>
-                    <p className={`mb-2 font-sans text-[10px] uppercase tracking-[0.3em] ${tier.highlighted ? "text-background/70" : "text-foreground"}`}>
-                      {tier.label}
+                    <p className={`mb-2 font-sans text-[10px] uppercase tracking-[0.3em] ${offer.highlighted ? "text-background/70" : "text-foreground"}`}>
+                      {offer.label}
                     </p>
-                    <h3 className={`font-serif text-xl font-semibold tracking-[0.02em] md:text-2xl ${tier.highlighted ? "text-background" : "text-foreground"}`}>
-                      {tier.name}
+                    <h3 className={`font-serif text-xl font-semibold tracking-[0.02em] md:text-2xl ${offer.highlighted ? "text-background" : "text-foreground"}`}>
+                      {offer.name}
                     </h3>
                   </div>
-                  <Check className={`h-5 w-5 shrink-0 stroke-[1.4] ${tier.highlighted ? "text-background/75" : "text-foreground"}`} />
+                  <Check className={`h-5 w-5 shrink-0 stroke-[1.4] ${offer.highlighted ? "text-background/75" : "text-foreground"}`} />
                 </div>
-                <p className={`font-serif text-3xl font-medium md:text-4xl ${tier.highlighted ? "text-background" : "text-foreground"}`}>
-                  <span className={`mr-2 font-normal line-through ${tier.highlighted ? "text-background/45" : "text-foreground/55"}`}>{tier.was}</span>
-                  {tier.price}
-                  <span className={`ml-2 font-sans text-[11px] tracking-[0.15em] ${tier.highlighted ? "text-background/65" : "text-foreground"}`}>/month</span>
+                <p className={`font-serif text-3xl font-medium md:text-4xl ${offer.highlighted ? "text-background" : "text-foreground"}`}>
+                  {offer.price}
                 </p>
-                <p className={`mt-1 font-sans text-[9px] tracking-[0.04em] ${tier.highlighted ? "text-background/70" : "text-foreground/80"}`}>
-                  founding member — your price for life
+                <p className={`mt-1 font-sans text-[9px] tracking-[0.04em] ${offer.highlighted ? "text-background/70" : "text-foreground/80"}`}>
+                  {offer.perPiece}
                 </p>
                 <p
                   className="mt-2 text-[1.15rem]"
-                  style={{ fontFamily: "var(--font-script)", color: tier.highlighted ? "var(--rose)" : "var(--poppy-deep)" }}
+                  style={{ fontFamily: "var(--font-script)", color: offer.highlighted ? "var(--rose)" : "var(--poppy-deep)" }}
                 >
-                  {`keep ${tier.keep} ${tier.keep === 1 ? "favorite" : "favorites"} each cycle ✿`}
+                  chosen by you, yours to keep ✿
                 </p>
-                <p className={`mt-4 font-sans text-[12px] leading-relaxed ${tier.highlighted ? "text-background/80" : "text-foreground"}`}>
-                  {tier.detail} Full vault access, sanitized, free shipping both ways.
+                <p className={`mt-4 font-sans text-[12px] leading-relaxed ${offer.highlighted ? "text-background/80" : "text-foreground"}`}>
+                  {offer.detail}
                 </p>
-              </a>
+              </Link>
             ))}
           </div>
 
-          <div className="mt-5 grid grid-cols-2 gap-2 auto-rows-fr md:grid-cols-5">
+          <div className="mt-5 grid grid-cols-2 gap-2 auto-rows-fr md:grid-cols-3">
             {assurances.map((item) => (
               <div
                 key={item.text}
@@ -390,17 +319,18 @@ export const LandingScrollVideoHero = () => {
 
           <div className={`mx-auto mt-5 block w-full max-w-[700px] px-6 py-4 text-center ${scrim}`}>
             <p className="font-sans text-[12px] leading-relaxed text-foreground md:text-[13px]">
-              Pay today and your account is created automatically — <span className="font-medium">pick your pieces right away</span>,
-              then again every month, checking out at $0 like a regular order ✿
+              Choose any eligible jewelry from our <span className="font-medium">2026 collection</span>.
+              Mix categories, colors, and styles — every piece is your choice. These are not fixed sets. ✿
             </p>
           </div>
 
           <div className={`mx-auto mt-5 block w-full max-w-[700px] px-6 py-5 text-center ${scrim}`} style={{ borderTop: "2px solid var(--poppy)" }}>
             <p className="font-sans text-[10px] uppercase tracking-[0.32em] text-foreground/70">
-              We've thought of everything <span aria-hidden="true" style={{ color: "var(--poppy-deep)" }}>✿</span>
+              The finishing touch <span aria-hidden="true" style={{ color: "var(--poppy-deep)" }}>✿</span>
             </p>
             <p className="mx-auto mt-2 max-w-[560px] font-sans text-[13px] leading-relaxed text-foreground md:text-[14px]">
-              Wear every earring, pain-free. Free <span className="font-semibold">earring patches + lifters</span> in each box prevent allergies, soreness, and stretched lobes — and make heavier pieces sit beautifully. <span style={{ color: "var(--poppy-deep)" }}>A $30 value, included.</span>
+              Each piece comes in its own <span className="font-semibold">soft velvet pouch</span>,
+              with one signature bag per order. A little care, ready to give — or keep.
             </p>
           </div>
         </section>
@@ -411,10 +341,10 @@ export const LandingScrollVideoHero = () => {
               Philosophy <span aria-hidden="true" style={{ color: "var(--poppy-deep)" }}>✿</span>
             </p>
             <h2 className="font-serif text-2xl uppercase tracking-[0.08em] text-foreground md:text-4xl">
-              You're Allowed to Evolve
+              Good Taste, More Possibilities
             </h2>
             <p className="mt-2 text-[1.25rem]" style={{ fontFamily: "var(--font-script)", color: "var(--poppy-deep)" }}>
-              you were never meant to stay the same ✿
+              for her style and your everyday ✿
             </p>
           </div>
 
@@ -422,19 +352,18 @@ export const LandingScrollVideoHero = () => {
           <div className={`mx-auto grid max-w-[640px] gap-4 px-6 py-7 md:grid-cols-2 ${scrim}`}>
             <div>
               <p className="mb-2 font-sans text-[10px] uppercase tracking-[0.3em] text-foreground">
-                Built for a Different Era
+                A Gift That Feels Like Her
               </p>
               <p className="font-sans text-[13px] leading-relaxed text-foreground md:text-[14px]">
-                A fine piece is worn fewer than <ScriptNumber>5</ScriptNumber> times, then waits in a drawer. Buying one at a time can't keep pace with a life that keeps evolving.
+                Finding something personal starts with her style: the colors she reaches for, the shapes she wears, the details that feel like her.
               </p>
             </div>
             <div className="md:border-l md:border-foreground/15 md:pl-4">
               <p className="mb-2 font-sans text-[10px] uppercase tracking-[0.3em]" style={{ color: "var(--poppy-deep)" }}>
-                The GEA Way
+                More Room for Your Style
               </p>
               <p className="font-sans text-[13px] leading-relaxed text-foreground md:text-[14px]">
-                Access the full vault. Keep what you love, return the rest, and wear{" "}
-                <ScriptNumber>36+</ScriptNumber> pieces a year. Because staying the same was never the plan.
+                A fuller stack should leave room in your budget. Choose the pieces you love, mix them your way, and keep making them your own.
               </p>
             </div>
           </div>
