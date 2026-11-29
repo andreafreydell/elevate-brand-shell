@@ -20,33 +20,29 @@ import { Gem, RotateCcw, Crown, Unlock } from "lucide-react";
 
 const values = [
   {
-    title: "Artistry Without Extraction",
-    description:
-      "Every piece uses lab-created moissanite and recycled metals. No mining. No compromise on brilliance.",
-    icon: Gem,
-    label: "Principle 01",
+    "title": "Quality Worth Keeping",
+    "description": "A beautiful piece should earn a place in your life. We choose jewelry for the details that make you reach for it again.",
+    "icon": Gem,
+    "label": "Principle 01"
   },
   {
-    title: "A Modern Way to Wear",
-    description:
-      "Conventional ownership — buy a piece, wear it a few times, let it rest in a drawer — wasn't built for a life that keeps changing. Access lets you wear far more, and keep the pieces you fall for.",
-    icon: RotateCcw,
-    label: "Principle 02",
+    "title": "More Ways to Be You",
+    "description": "One piece can change a look. A fuller stack gives you room to play, without the big price tag.",
+    "icon": RotateCcw,
+    "label": "Principle 02"
   },
   {
-    title: "Craft as Legacy",
-    description:
-      "Inspired by generations of women who dressed themselves with intention, GEA carries forward a lineage of beauty as ritual.",
-    icon: Crown,
-    label: "Principle 03",
+    "title": "Craft as Ritual",
+    "description": "Inspired by women who dress with intention, GEA celebrates the small daily ritual of choosing what feels like you.",
+    "icon": Crown,
+    "label": "Principle 03"
   },
   {
-    title: "Access as Equity",
-    description:
-      "Beauty shouldn't depend on how much you own. It comes from taste, intention, and the freedom to keep becoming — wearing more, and keeping what you love.",
-    icon: Unlock,
-    label: "Principle 04",
-  },
+    "title": "A Gift That Feels Personal",
+    "description": "Start with her style, then choose the piece. Thoughtful gifting is about noticing the person, not spending the most.",
+    "icon": Unlock,
+    "label": "Principle 04"
+  }
 ];
 
 const About = () => {
@@ -62,7 +58,7 @@ const About = () => {
             You Are <ScribbleUnderline>Becoming</ScribbleUnderline>
           </>
         }
-        subtitle="GEA was born from a simple conviction: you were never meant to stay the same. Jewelry should evolve with you - access, not ownership."
+        subtitle="GEA was born from a simple conviction: you were never meant to stay the same. Find jewelry for who you are today, and quality worth keeping."
       />
 
       <TornPaperEdge className="max-w-[1440px] mx-auto" />
@@ -97,17 +93,14 @@ const About = () => {
               <div className="max-w-content">
                 <p className="text-[13px] text-foreground font-sans leading-[1.8] mb-6 relative z-[1]">
                   I grew up watching my mother transform everything she touched - and build a company that
-                  empowered millions of women to create the lives and homes they imagined. I wanted to follow
+                  empowered women to create the lives and homes they imagined. I wanted to follow
                   in her footsteps, but the world has changed. Women are more mobile, selective, and conscious.
                 </p>
                 <p className="text-[13px] text-foreground font-sans leading-[1.8] mb-6 relative z-[1]">
-                  We want beauty that keeps pace with how we live now - more wear, more expression, less sitting
-                  in a drawer - yet conventional ownership hasn't really changed in generations.
+                  We want beauty that keeps pace with how we live now. Pieces we reach for, gifts that feel personal, and room to try a fuller stack without a big price tag.
                 </p>
                 <p className="text-[13px] text-foreground font-sans leading-[1.8] relative z-[1]">
-                  So I created a brand built on access first - curated high-design jewelry that moves with your
-                  life, evolves with your taste, and still lets you keep the pieces you fall for. You are always
-                  becoming, and your jewelry should keep up.
+                  So I created GEA: curated jewelry to make your own. Choose the pieces that feel like you, wear them your way, and give something that feels like her. You are always becoming, and your jewelry should keep up.
                 </p>
               </div>
               <img
@@ -163,12 +156,10 @@ const About = () => {
           <HandDrawnFrame strokeColor="hsl(var(--foreground))">
             <div className="mx-auto max-w-[760px] text-center">
               <p className="mb-5 font-serif text-2xl font-medium leading-[1.25] tracking-[-0.01em] text-foreground md:text-3xl">
-                Membership from $35 per cycle. Rent 3, 6, or 10 pieces. Keep 1 to 3.
+                One piece $39.95. Any 5 for $79.95. Any 10 for $119.95.
               </p>
               <p className="mx-auto max-w-[560px] font-sans text-[13px] leading-relaxed text-muted-foreground">
-                The doctrine only matters if it makes your life better. GEA gives you a more flexible way to wear
-                high-design jewelry: more variety, less clutter, free shipping, and a collection you build through
-                real experience instead of guesswork.
+                Want a fuller stack or gifts for a few favorite people? Mix any eligible pieces. Five works out to $15.99 each; ten is about $12 each. Every piece comes in its own soft velvet pouch, with one GEA signature bag per order.
               </p>
             </div>
           </HandDrawnFrame>
@@ -191,7 +182,7 @@ const About = () => {
                 <ScribbleUnderline color="var(--brass)" delay={0.6}>
                   full bloom
                 </ScribbleUnderline>{" "}
-                - more to wear, more to express, and the freedom to keep what you love."
+                - pieces to make your own, gifts that feel personal, and quality worth keeping."
               </blockquote>
             </HandDrawnFrame>
           </AnimateIn>
@@ -209,22 +200,21 @@ const About = () => {
           <AnimateIn variant="fadeUp" duration={0.5}>
             <HandDrawnFrame strokeColor="hsl(var(--foreground))">
               <h2 className="mb-4 font-serif text-2xl font-medium md:text-3xl">
-                See How the Membership Works
+                Find Her Style. Or Build Yours.
               </h2>
               <p className="mx-auto mb-8 max-w-[460px] font-sans text-[13px] leading-relaxed text-muted-foreground">
-                Start with the offer, then browse the vault. The membership page breaks down cycle length,
-                keep-your-favorite, care, and what each tier includes.
+                Not sure where to begin? Start with her style for a personal gift, or mix your favorites into a stack that feels like you.
               </p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <Link
-                  to="/how-it-works"
+                  to="/browse?mode=gift"
                   className="inline-block border px-8 py-3 text-[11px] tracking-[0.2em] uppercase font-sans text-[#faf4e8] transition-transform hover:-translate-y-0.5"
                   style={{ background: "var(--poppy)", borderColor: "var(--poppy-deep)", boxShadow: "4px 4px 0 var(--poppy-deep)" }}
                 >
-                  See Membership ✿
+                  Find Her Style ✿
                 </Link>
-                <Link to="/browse" className="btn-gea-outline">
-                  Browse the Vault
+                <Link to="/browse?mode=stack" className="btn-gea-outline">
+                  Build Your Stack
                 </Link>
               </div>
             </HandDrawnFrame>

@@ -73,9 +73,9 @@ const StyleGuideGraphic = () => (
   </svg>
 );
 
-/* ─── 2. Material Compare: Moissanite vs Diamond ─── */
+/* ─── 2. Gift Notes: Notice her style, choose a piece ─── */
 const MaterialCompareGraphic = () => (
-  <svg viewBox="0 0 400 300" className="w-full h-full" aria-label="Moissanite versus diamond comparison">
+  <svg viewBox="0 0 400 300" className="w-full h-full" aria-label="Gift guide: notice her style and choose a personal piece">
     <defs>
       <linearGradient id="mc-bg" x1="0" y1="0" x2="0.5" y2="1">
         <stop offset="0%" stopColor="hsl(34,18%,85%)" />
@@ -86,10 +86,10 @@ const MaterialCompareGraphic = () => (
 
     {/* VS divider */}
     <line x1="200" y1="50" x2="200" y2="250" stroke="hsl(32,12%,62%)" strokeWidth="0.5" strokeDasharray="4 3" />
-    <text x="200" y="46" textAnchor="middle" fontSize="8" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,8%,46%)">VS</text>
+    <text x="200" y="46" textAnchor="middle" fontSize="8" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,8%,46%)">GIFT NOTES</text>
 
-    {/* Left: Moissanite */}
-    <text x="100" y="75" textAnchor="middle" fontSize="9" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,12%,22%)">MOISSANITE</text>
+    {/* Left: Her style */}
+    <text x="100" y="75" textAnchor="middle" fontSize="9" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,12%,22%)">HER STYLE</text>
 
     {/* Gem shape — hexagonal */}
     <polygon points="100,100 125,115 125,145 100,160 75,145 75,115" fill="#BFD6CF" stroke="hsl(30,16%,36%)" strokeWidth="0.8" />
@@ -97,16 +97,16 @@ const MaterialCompareGraphic = () => (
     <line x1="75" y1="115" x2="125" y2="145" stroke="hsl(30,16%,36%)" strokeWidth="0.5" opacity="0.5" />
     <line x1="125" y1="115" x2="75" y2="145" stroke="hsl(30,16%,36%)" strokeWidth="0.5" opacity="0.5" />
 
-    {/* Stats bars */}
-    <text x="55" y="185" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">BRILLIANCE</text>
+    {/* Decorative detail lines */}
+    <text x="55" y="185" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">SHAPES</text>
     <rect x="55" y="190" width="90" height="6" fill="#BFD6CF" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="55" y="210" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">ETHICS</text>
+    <text x="55" y="210" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">COLORS</text>
     <rect x="55" y="215" width="90" height="6" fill="#BFD6CF" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="55" y="235" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">VALUE</text>
+    <text x="55" y="235" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">DETAILS</text>
     <rect x="55" y="240" width="90" height="6" fill="#BFD6CF" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
 
-    {/* Right: Diamond */}
-    <text x="300" y="75" textAnchor="middle" fontSize="9" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,12%,22%)">DIAMOND</text>
+    {/* Right: Your pick */}
+    <text x="300" y="75" textAnchor="middle" fontSize="9" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,12%,22%)">YOUR PICK</text>
 
     {/* Diamond shape */}
     <polygon points="300,100 325,130 300,160 275,130" fill="hsl(33,14%,80%)" stroke="hsl(30,16%,36%)" strokeWidth="0.8" />
@@ -114,13 +114,13 @@ const MaterialCompareGraphic = () => (
     <line x1="300" y1="100" x2="285" y2="130" stroke="hsl(30,16%,36%)" strokeWidth="0.5" opacity="0.5" />
     <line x1="300" y1="100" x2="315" y2="130" stroke="hsl(30,16%,36%)" strokeWidth="0.5" opacity="0.5" />
 
-    {/* Stats bars — shorter */}
-    <text x="255" y="185" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">BRILLIANCE</text>
-    <rect x="255" y="190" width="72" height="6" fill="hsl(33,14%,80%)" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="255" y="210" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">ETHICS</text>
-    <rect x="255" y="215" width="35" height="6" fill="hsl(33,14%,80%)" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="255" y="235" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">VALUE</text>
-    <rect x="255" y="240" width="50" height="6" fill="hsl(33,14%,80%)" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
+    {/* Decorative detail lines */}
+    <text x="255" y="185" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">SHAPES</text>
+    <rect x="255" y="190" width="90" height="6" fill="hsl(33,14%,80%)" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
+    <text x="255" y="210" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">COLORS</text>
+    <rect x="255" y="215" width="90" height="6" fill="hsl(33,14%,80%)" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
+    <text x="255" y="235" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">DETAILS</text>
+    <rect x="255" y="240" width="90" height="6" fill="hsl(33,14%,80%)" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
 
     {/* Tag Red stamp */}
     <rect x="370" y="12" width="18" height="18" fill="#C54A3D" />
@@ -129,7 +129,7 @@ const MaterialCompareGraphic = () => (
 
 /* ─── 3. First Ritual: Unbox → Style → Photograph ─── */
 const FirstRitualGraphic = () => (
-  <svg viewBox="0 0 400 300" className="w-full h-full" aria-label="Your first access ritual steps">
+  <svg viewBox="0 0 400 300" className="w-full h-full" aria-label="Your first GEA ritual steps">
     <defs>
       <linearGradient id="fr-bg" x1="0" y1="1" x2="1" y2="0">
         <stop offset="0%" stopColor="hsl(38,28%,92%)" />
@@ -251,7 +251,7 @@ const OccasionGuideGraphic = () => (
 
 /* ─── 5. Monthly Drop: Vault entries ─── */
 const MonthlyDropGraphic = () => (
-  <svg viewBox="0 0 400 300" className="w-full h-full" aria-label="Monthly drop — new vault entries">
+  <svg viewBox="0 0 400 300" className="w-full h-full" aria-label="The collection edit: jewelry styles">
     <defs>
       <linearGradient id="md-bg" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="hsl(38,28%,92%)" />
@@ -260,58 +260,58 @@ const MonthlyDropGraphic = () => (
     </defs>
     <rect width="400" height="300" fill="url(#md-bg)" />
 
-    <text x="200" y="50" textAnchor="middle" fontSize="8" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,12%,22%)">THIS MONTH'S VAULT</text>
+    <text x="200" y="50" textAnchor="middle" fontSize="8" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,12%,22%)">THE COLLECTION EDIT</text>
 
     {/* Grid of 6 piece silhouettes */}
     {/* Row 1 */}
     <rect x="55" y="70" width="80" height="80" fill="hsl(33,14%,80%)" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="95" y="90" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">NEW</text>
+    <text x="95" y="90" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">STYLE</text>
     {/* Ring */}
     <circle cx="95" cy="118" r="14" fill="none" stroke="hsl(30,12%,22%)" strokeWidth="1.2" />
     <circle cx="95" cy="108" r="4" fill="#BFD6CF" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
 
     <rect x="155" y="70" width="80" height="80" fill="#BFD6CF" opacity="0.35" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="195" y="90" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">NEW</text>
+    <text x="195" y="90" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">STYLE</text>
     {/* Earring */}
     <line x1="195" y1="100" x2="195" y2="110" stroke="hsl(30,12%,22%)" strokeWidth="1" />
     <circle cx="195" cy="120" r="8" fill="none" stroke="hsl(30,12%,22%)" strokeWidth="1" />
     <circle cx="195" cy="120" r="3" fill="#E7B9A8" />
 
     <rect x="255" y="70" width="80" height="80" fill="#E7B9A8" opacity="0.25" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="295" y="90" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">NEW</text>
+    <text x="295" y="90" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">STYLE</text>
     {/* Necklace */}
     <path d="M280 100 Q295 125 310 100" fill="none" stroke="hsl(30,12%,22%)" strokeWidth="1.2" />
     <circle cx="295" cy="124" r="5" fill="#BFD3E6" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
 
     {/* Row 2 */}
     <rect x="55" y="165" width="80" height="80" fill="#BFD3E6" opacity="0.3" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="95" y="185" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">NEW</text>
+    <text x="95" y="185" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">STYLE</text>
     {/* Bracelet */}
     <ellipse cx="95" cy="215" rx="18" ry="10" fill="none" stroke="hsl(30,12%,22%)" strokeWidth="1" />
 
     <rect x="155" y="165" width="80" height="80" fill="hsl(33,14%,80%)" opacity="0.6" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="195" y="185" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">NEW</text>
+    <text x="195" y="185" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">STYLE</text>
     {/* Cuff */}
     <path d="M182 205 Q195 225 208 205" fill="none" stroke="hsl(30,12%,22%)" strokeWidth="1.5" />
     <path d="M184 208 Q195 226 206 208" fill="none" stroke="hsl(30,12%,22%)" strokeWidth="0.8" />
 
     <rect x="255" y="165" width="80" height="80" fill="#BFD6CF" opacity="0.25" stroke="hsl(30,16%,36%)" strokeWidth="0.5" />
-    <text x="295" y="185" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">NEW</text>
+    <text x="295" y="185" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="500" letterSpacing="0.1em" fill="hsl(30,8%,46%)">STYLE</text>
     {/* Pendant */}
     <line x1="295" y1="198" x2="295" y2="218" stroke="hsl(30,12%,22%)" strokeWidth="0.8" />
     <polygon points="295,218 288,230 302,230" fill="none" stroke="hsl(30,12%,22%)" strokeWidth="1" />
 
     {/* Bottom */}
-    <text x="200" y="272" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.2em" fill="hsl(30,8%,46%)">6 NEW PIECES · FIRST ACCESS</text>
+    <text x="200" y="272" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.2em" fill="hsl(30,8%,46%)">YOUR NEXT EVERYDAY FAVORITE</text>
 
     {/* Tag Red stamp */}
     <rect x="370" y="12" width="18" height="18" fill="#C54A3D" />
   </svg>
 );
 
-/* ─── 6. Community: Transformation metric ─── */
+/* ─── 6. Offers: One, five, or ten pieces ─── */
 const CommunityGraphic = () => (
-  <svg viewBox="0 0 400 300" className="w-full h-full" aria-label="Community member transformation stories">
+  <svg viewBox="0 0 400 300" className="w-full h-full" aria-label="Retail offers: one, five, or ten eligible pieces">
     <defs>
       <linearGradient id="co-bg" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stopColor="hsl(34,18%,87%)" />
@@ -320,28 +320,28 @@ const CommunityGraphic = () => (
     </defs>
     <rect width="400" height="300" fill="url(#co-bg)" />
 
-    <text x="200" y="50" textAnchor="middle" fontSize="8" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,12%,22%)">MEMBER TRANSFORMATIONS</text>
+    <text x="200" y="50" textAnchor="middle" fontSize="8" fontFamily="Inter, sans-serif" fontWeight="600" letterSpacing="0.15em" fill="hsl(30,12%,22%)">YOUR STACK. YOUR WAY.</text>
 
-    {/* Large stat */}
-    <text x="200" y="115" textAnchor="middle" fontSize="52" fontFamily="Caveat, cursive" fontWeight="600" fill="hsl(30,16%,36%)">92%</text>
-    <text x="200" y="140" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.15em" fill="hsl(30,8%,46%)">REPLACED THEIR JEWELRY DRAWER</text>
+    {/* Piece quantities */}
+    <text x="200" y="115" textAnchor="middle" fontSize="52" fontFamily="Caveat, cursive" fontWeight="600" fill="hsl(30,16%,36%)">1 · 5 · 10</text>
+    <text x="200" y="140" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.15em" fill="hsl(30,8%,46%)">PIECES TO MAKE YOUR OWN</text>
 
     {/* Divider */}
     <line x1="120" y1="158" x2="280" y2="158" stroke="hsl(32,12%,62%)" strokeWidth="0.5" />
 
-    {/* Three mini metrics */}
-    <text x="105" y="185" textAnchor="middle" fontSize="24" fontFamily="Caveat, cursive" fontWeight="600" fill="#B79B63">4.8</text>
-    <text x="105" y="200" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.1em" fill="hsl(30,8%,46%)">AVG RATING</text>
+    {/* Three retail offers */}
+    <text x="105" y="185" textAnchor="middle" fontSize="24" fontFamily="Caveat, cursive" fontWeight="600" fill="#B79B63">$39.95</text>
+    <text x="105" y="200" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.1em" fill="hsl(30,8%,46%)">ONE PIECE</text>
 
-    <text x="200" y="185" textAnchor="middle" fontSize="24" fontFamily="Caveat, cursive" fontWeight="600" fill="#B79B63">3×</text>
-    <text x="200" y="200" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.1em" fill="hsl(30,8%,46%)">MORE WORN</text>
+    <text x="200" y="185" textAnchor="middle" fontSize="24" fontFamily="Caveat, cursive" fontWeight="600" fill="#B79B63">$79.95</text>
+    <text x="200" y="200" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.1em" fill="hsl(30,8%,46%)">FIVE PIECES</text>
 
-    <text x="295" y="185" textAnchor="middle" fontSize="24" fontFamily="Caveat, cursive" fontWeight="600" fill="#B79B63">$0</text>
-    <text x="295" y="200" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.1em" fill="hsl(30,8%,46%)">WASTED</text>
+    <text x="295" y="185" textAnchor="middle" fontSize="24" fontFamily="Caveat, cursive" fontWeight="600" fill="#B79B63">$119.95</text>
+    <text x="295" y="200" textAnchor="middle" fontSize="7" fontFamily="Inter, sans-serif" fontWeight="400" letterSpacing="0.1em" fill="hsl(30,8%,46%)">TEN PIECES</text>
 
     {/* Quote marks */}
     <text x="120" y="240" fontSize="18" fontFamily="Playfair Display, serif" fontStyle="italic" fill="hsl(30,16%,36%)" opacity="0.3">"</text>
-    <text x="200" y="247" textAnchor="middle" fontSize="8" fontFamily="Playfair Display, serif" fontStyle="italic" fill="hsl(30,16%,36%)">Access changed everything.</text>
+    <text x="200" y="247" textAnchor="middle" fontSize="8" fontFamily="Playfair Display, serif" fontStyle="italic" fill="hsl(30,16%,36%)">Quality worth keeping.</text>
     <text x="275" y="240" fontSize="18" fontFamily="Playfair Display, serif" fontStyle="italic" fill="hsl(30,16%,36%)" opacity="0.3">"</text>
 
     {/* Tag Red stamp */}

@@ -13,26 +13,24 @@ import { StampBadge } from "@/components/craft/StampBadge";
 import { TagRedStamp } from "@/components/craft/TagRedStamp";
 
 const benefits = [
-  "Complimentary Atelier-tier membership",
-  "Early access to every drop and capsule",
-  "Custom styling consultations",
-  "Feature in GEA editorial content",
-  "Commission on referred memberships",
-  "Ambassador-only pieces, first ✿",
+  "Tell us about your style and the community you speak to.",
+  "Share examples of your work and the channels you use.",
+  "Describe the GEA pieces or stories you would like to explore.",
+  "Suggest an idea for styling, gifting, or everyday jewelry.",
+  "Ask about current collaboration opportunities and terms.",
+  "Agree on the details with our team before creating content. ✿"
 ];
-
 const qualifications = [
   "A clear personal point of view around style, beauty, or dressing.",
-  "Consistent content or community presence, even if your audience is niche.",
-  "Strong alignment with GEA values: access, intention, and elevated presentation.",
-  "Comfort creating polished content and sharing product feedback after each cycle.",
+  "Thoughtful content or community presence, even if your audience is niche.",
+  "An affinity for personal style, thoughtful gifts, and quality worth keeping.",
+  "Comfort sharing honest product feedback and your own styling perspective."
 ];
-
 const deliverables = [
-  "Two polished content moments per active cycle, tailored to the channels you already use best.",
-  "Tag GEA clearly and share honest styling context, not generic promo copy.",
-  "Provide quick post-cycle feedback on fit, styling, audience response, and favorites.",
-  "Allow approved GEA reposting so strong ambassador content can support editorial and growth.",
+  "Share your idea, audience, and proposed channels with the team.",
+  "Discuss content scope, timing, compensation, and product arrangements directly.",
+  "Confirm any usage permissions and disclosure requirements before publishing.",
+  "Create only after both sides have agreed on the collaboration details."
 ];
 
 const Ambassador = () => {
@@ -48,12 +46,12 @@ const Ambassador = () => {
             <ScribbleUnderline>Ambassador</ScribbleUnderline>
           </>
         }
-        subtitle="We partner with women who embody access, intention, and visual authority. Not influencers - ambassadors with a real point of view."
+        subtitle="Have a point of view on personal style? Tell us how you would bring GEA jewelry, thoughtful gifting, or a fuller stack into your world."
       />
 
       <TornPaperEdge className="max-w-[1440px] mx-auto" />
 
-      <SectionHeading label="The Program" heading="What Ambassadors Receive" />
+      <SectionHeading label="The Program" heading="Start a Conversation" />
       <section className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pb-16">
         <div className="max-w-[600px] mx-auto relative">
           <StampBadge
@@ -94,7 +92,7 @@ const Ambassador = () => {
         </StaggerContainer>
       </section>
 
-      <SectionHeading label="What We Ask" heading="Expected Deliverables" />
+      <SectionHeading label="Before We Begin" heading="Make the Details Clear" />
       <section className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pb-16">
         <div className="max-w-[760px] mx-auto border border-border bg-card p-8 md:p-10">
           <StaggerContainer className="space-y-0">
@@ -123,11 +121,11 @@ const Ambassador = () => {
                 </ScribbleUnderline>
               </h2>
               <p className="text-[12px] text-muted-foreground font-sans mb-8 max-w-[420px] mx-auto">
-                We review ambassador applications in monthly rounds and contact shortlisted candidates first. Share your platform, audience, and why GEA is a fit for your voice.
+                Share your platform, audience, and why GEA is a fit for your voice. Ask the team about current availability and collaboration terms.
               </p>
               <Link to="/contact?topic=ambassador" className="inline-block border px-8 py-3 text-[11px] tracking-[0.2em] uppercase font-sans text-[#faf4e8] transition-transform hover:-translate-y-0.5"
                 style={{ background: "var(--poppy)", borderColor: "var(--poppy-deep)", boxShadow: "4px 4px 0 var(--poppy-deep)" }}>
-                Start Ambassador Application
+                Send Your Introduction
               </Link>
             </HandDrawnFrame>
           </AnimateIn>

@@ -42,10 +42,9 @@ const Press = () => {
                 Logos & Guidelines
               </h3>
               <p className="relative z-[1] mb-6 font-sans text-[12px] leading-relaxed text-muted-foreground">
-                Download the GEA brand kit including logos, color palette,
-                typography specifications, and usage guidelines.
+                Ask our press team for current logos, color palette, typography specifications, and usage guidelines.
               </p>
-              <span className="cta-underline relative z-[1]">Download Kit</span>
+              <Link to="/contact?topic=press" className="cta-underline relative z-[1]">Request Brand Kit</Link>
             </div>
           </StaggerItem>
           <StaggerItem>
@@ -58,10 +57,9 @@ const Press = () => {
                 Product & Editorial
               </h3>
               <p className="relative z-[1] mb-6 font-sans text-[12px] leading-relaxed text-muted-foreground">
-                High-resolution product photography, editorial lookbook images,
-                and lifestyle shots available for media use.
+                Tell us which pieces or story you are covering, and ask about current imagery and usage permissions.
               </p>
-              <span className="cta-underline relative z-[1]">View Gallery</span>
+              <Link to="/contact?topic=press" className="cta-underline relative z-[1]">Request Images</Link>
             </div>
           </StaggerItem>
           <StaggerItem>
@@ -77,7 +75,7 @@ const Press = () => {
                 For interviews, features, and collaboration inquiries, reach
                 our press team directly.
               </p>
-              <Link to="/contact" className="cta-underline relative z-[1]">
+              <Link to="/contact?topic=press" className="cta-underline relative z-[1]">
                 Get in Touch
               </Link>
             </div>
@@ -99,10 +97,7 @@ const Press = () => {
           <AnimateIn variant="fadeUp" delay={0.15} duration={0.8}>
             <HandDrawnFrame strokeColor="hsl(36,25%,78%)">
               <p className="mx-auto max-w-[600px] font-serif text-lg font-medium italic leading-[1.5] md:text-xl">
-                GEA is a fashion house jewelry access system. We update
-                conventional ownership with access, accumulation with
-                expression, and extraction with intention. Founded on the
-                principle that you were never meant to stay the same.
+                GEA curates jewelry for personal style and thoughtful gifting. Quality worth keeping, a fuller stack without a big price tag, and gifts chosen for the person who will wear them. Founded on the principle that you were never meant to stay the same.
               </p>
             </HandDrawnFrame>
           </AnimateIn>

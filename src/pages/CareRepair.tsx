@@ -18,20 +18,17 @@ import { StampBadge } from "@/components/craft/StampBadge";
 
 const steps = [
   {
-    title: "Inspect and Restore",
-    description:
-      "Every return is checked for fit, structure, stone security, and finish. We correct anything that needs attention before the piece moves forward.",
+    "title": "Check the Details",
+    "description": "Follow the care guidance for your piece. If you are unsure about its finish, stones, or cleaning method, ask us before treating it."
   },
   {
-    title: "Sanitize",
-    description:
-      "Each piece is sanitized for hygienic wear using methods designed for shared fine jewelry, then cleared for presentation.",
+    "title": "Wipe Gently",
+    "description": "Use a soft, dry cloth after wearing. Avoid abrasive cleaners, and remove jewelry before applying perfume, lotions, or cleaning products."
   },
   {
-    title: "Restore Shine and Polish",
-    description:
-      "We finish with a fresh polish so the piece looks bright, styled, and ready to wear again the moment it leaves the atelier.",
-  },
+    "title": "Store Separately",
+    "description": "Keep each piece in its own soft velvet pouch between wears. Give chains a little space to help reduce tangling and rubbing."
+  }
 ];
 
 const CareRepair = () => {
@@ -39,20 +36,20 @@ const CareRepair = () => {
     <PageLayout>
       <PageHero
         label="The Atelier ✿"
-        script="every piece comes home to rest ✿"
+        script="a little care, between wears ✿"
         headline={
           <>
-            Restored with
+            Cared for with
             <br />
             <ScribbleUnderline>Devotion</ScribbleUnderline>
           </>
         }
-        subtitle="Every returning piece passes through our 3-step sanitation ritual. What arrives at your door feels polished, hygienic, and ready to wear."
+        subtitle="Jewelry you love deserves a little attention. These simple habits help you look after your pieces, with concierge support when you need guidance."
       />
 
       <TornPaperEdge className="max-w-[1440px] mx-auto" />
 
-      <SectionHeading label="The Process" heading="Three Steps to Renewal" />
+      <SectionHeading label="The Process" heading="Three Small Care Rituals" />
       <section className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pb-16">
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {steps.map((step, index) => (
@@ -85,7 +82,7 @@ const CareRepair = () => {
             <GrainOverlay opacity={0.03} />
             <StampBadge text="ATELIER" subtext="GEA" rotation={-8} className="absolute top-4 right-4 hidden md:inline-flex" />
             <p className="text-[10px] tracking-[0.3em] uppercase font-sans text-muted-foreground mb-4 relative z-[1]">
-              While It&apos;s Yours
+              Yours to Keep
             </p>
             <h3 className="font-serif text-xl md:text-2xl font-semibold tracking-[0.02em] mb-6 relative z-[1]">
               Simple Care <ScribbleUnderline color="var(--brass)" delay={0.4}>Guidelines</ScribbleUnderline>
@@ -93,8 +90,7 @@ const CareRepair = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-[1]">
               <div>
                 <p className="text-[12px] text-foreground font-sans leading-relaxed mb-3">
-                  <strong>Wear freely.</strong> Normal wear and tear is covered — up to one affected piece per package. If something happens, just write us; our expert team always has a good solution.
-                  Don&apos;t be precious - that&apos;s our job.
+                  <strong>Know your piece.</strong> Care needs vary by material and finish. Check its product details, and ask us if you need help choosing a cleaning method.
                 </p>
                 <p className="text-[12px] text-foreground font-sans leading-relaxed">
                   <strong>Avoid chemicals.</strong> Remove jewelry before applying perfume, lotions,
@@ -103,12 +99,10 @@ const CareRepair = () => {
               </div>
               <div>
                 <p className="text-[12px] text-foreground font-sans leading-relaxed mb-3">
-                  <strong>Store in the pouch.</strong> When not wearing, keep pieces in the signature
-                  pouch provided. This prevents scratching.
+                  <strong>Store in the pouch.</strong> Each piece comes in its own soft velvet pouch. Store separately to help reduce rubbing and tangles.
                 </p>
                 <p className="text-[12px] text-foreground font-sans leading-relaxed">
-                  <strong>Report damage promptly.</strong> Accidental damage is covered. Simply note it
-                  when you return the piece, and our atelier handles the rest at no cost.
+                  <strong>Need repair help?</strong> Send us a photo and your order details. We can explain the current options, availability, and any costs before you decide.
                 </p>
               </div>
             </div>
@@ -119,12 +113,12 @@ const CareRepair = () => {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pb-8 hidden md:flex justify-between items-start gap-8">
         <WashiTapeNote label="ATELIER NOTE" tapeColor="var(--brass)" rotation={-1}>
           <p className="font-serif text-sm italic leading-relaxed text-foreground/80">
-            "We want every return to feel like it just came off the styling table."
+            "A little attention is part of the ritual of wearing something you love."
           </p>
         </WashiTapeNote>
         <div className="max-w-md">
           <MarginNote attribution="GEA Atelier">
-            The goal is simple: every returning piece should feel fresh, finished, and ready for a new cycle.
+            Have a care question? Tell us which piece you own so we can give you guidance for that design.
           </MarginNote>
         </div>
       </div>
@@ -137,14 +131,14 @@ const CareRepair = () => {
           <AnimateIn variant="fadeUp" duration={0.5}>
             <HandDrawnFrame strokeColor="hsl(var(--foreground))">
               <h2 className="font-serif text-2xl md:text-3xl tracking-[0.06em] uppercase font-medium mb-4">
-                Every Piece, Lovingly Prepared
+                Help for the Pieces You Love
               </h2>
               <p className="text-[12px] text-muted-foreground font-sans mb-8">
-                Care included. Normal wear and tear covered, up to one piece per package. That&apos;s the standard.
+                For current repair, return, or exchange details, contact our concierge with your order information.
               </p>
-              <Link to="/how-it-works" className="inline-block border px-8 py-3 text-[11px] tracking-[0.2em] uppercase font-sans text-[#faf4e8] transition-transform hover:-translate-y-0.5"
+              <Link to="/contact?topic=damage" className="inline-block border px-8 py-3 text-[11px] tracking-[0.2em] uppercase font-sans text-[#faf4e8] transition-transform hover:-translate-y-0.5"
                 style={{ background: "var(--poppy)", borderColor: "var(--poppy-deep)", boxShadow: "4px 4px 0 var(--poppy-deep)" }}>
-                See Membership ✿
+                Ask About Care ✿
               </Link>
             </HandDrawnFrame>
           </AnimateIn>

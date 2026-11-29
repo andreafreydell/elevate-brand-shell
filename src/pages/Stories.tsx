@@ -20,12 +20,42 @@ type InfographicVariant = "style-guide" | "material-compare" | "first-ritual" | 
 const blobVariants: Array<"coastal" | "statement" | "modern" | "classic"> = ["coastal", "statement", "modern", "classic", "coastal", "statement"];
 
 const editorials: Array<{ title: string; label: string; description: string; infographic: InfographicVariant }> = [
-  { title: "The Art of Access", label: "Style Guide", description: "How to build a monthly selection that transitions from desk to dinner to weekend.", infographic: "style-guide" },
-  { title: "Moissanite vs Diamond", label: "Material Story", description: "Why lab-created brilliance outperforms mined stones — optically, ethically, and economically.", infographic: "material-compare" },
-  { title: "Your First Access Ritual", label: "New Member", description: "A guide to unpacking, styling, and photographing your first GEA shipment.", infographic: "first-ritual" },
-  { title: "Event Dressing by Piece", label: "Occasion Guide", description: "Matching your selection to your calendar: galas, meetings, brunches, and everything between.", infographic: "occasion-guide" },
-  { title: "The Monthly Drop", label: "New Arrivals", description: "What's entering the vault this month. First look, first access.", infographic: "monthly-drop" },
-  { title: "Members Speak", label: "Community", description: "Transformation stories from women who replaced their jewelry drawers with access.", infographic: "community" },
+  {
+    "title": "The Art of the Stack",
+    "label": "Style Guide",
+    "description": "One wardrobe, more possibilities. Mix your favorites for desk, dinner, and the weekend.",
+    "infographic": "style-guide"
+  },
+  {
+    "title": "Find Her Style",
+    "label": "Gift Notes",
+    "description": "Not sure what to give? Start with the shapes, colors, and details she already loves.",
+    "infographic": "material-compare"
+  },
+  {
+    "title": "Your First GEA Ritual",
+    "label": "The Unboxing",
+    "description": "A soft velvet pouch for every piece, one GEA signature bag per order. Then comes the styling.",
+    "infographic": "first-ritual"
+  },
+  {
+    "title": "Event Dressing by Piece",
+    "label": "Occasion Guide",
+    "description": "A small styling shift for galas, meetings, brunches, and everything between.",
+    "infographic": "occasion-guide"
+  },
+  {
+    "title": "The Collection Edit",
+    "label": "Discover",
+    "description": "Explore the collection for your next everyday favorite or a gift that feels personal.",
+    "infographic": "monthly-drop"
+  },
+  {
+    "title": "A Fuller Stack",
+    "label": "The Details",
+    "description": "Mix any eligible pieces: 5 for $79.95 or 10 for $119.95. More room to play, without the big price tag.",
+    "infographic": "community"
+  }
 ];
 
 const Stories = () => {
@@ -47,8 +77,7 @@ const Stories = () => {
           </AnimateIn>
           <AnimateIn variant="fadeUp" delay={0.3} duration={0.6}>
             <p className="text-[13px] text-[hsl(36,20%,75%)] font-sans max-w-[440px] mx-auto">
-              Style guides, access rituals, material stories, and monthly drops —
-              curated for women who live lighter.
+              Styling ideas, thoughtful gifts, and pieces to make your own — a little inspiration for everyday expression.
             </p>
           </AnimateIn>
         </div>
@@ -88,7 +117,7 @@ const Stories = () => {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pb-8 hidden md:flex justify-center">
         <WashiTapeNote label="EDITOR'S PICK" tapeColor="var(--blush-peach)" rotation={1}>
           <p className="font-serif text-sm italic leading-relaxed text-foreground/80">
-            "The monthly drop feature is our most-read story — members check it first."
+            "The best gift begins with noticing what she loves."
           </p>
         </WashiTapeNote>
       </div>

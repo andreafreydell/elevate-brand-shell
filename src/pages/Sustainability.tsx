@@ -18,21 +18,21 @@ import { Gem, Recycle, Wrench } from "lucide-react";
 
 const stats = [
   {
-    value: "3,000+",
-    label: "Some mining estimates suggest thousands of tons of earth can move for a single carat",
+    "value": "Choose",
+    "label": "Pieces that fit the way you actually dress"
   },
   {
-    value: "Too many",
-    label: "Jewelry purchases are often worn a few times, then left in drawers",
+    "value": "Wear",
+    "label": "Bring your favorites into everyday life"
   },
   {
-    value: "0",
-    label: "New mines required for lab-created moissanite",
+    "value": "Care",
+    "label": "A little attention between wears"
   },
   {
-    value: "More",
-    label: "Wears a single piece can earn when it circulates through many members",
-  },
+    "value": "Keep",
+    "label": "A collection with personal meaning"
+  }
 ];
 
 const Sustainability = () => {
@@ -40,20 +40,20 @@ const Sustainability = () => {
     <PageLayout>
       <PageHero
         label="Responsibility ✿"
-        script="beauty that gives back to the garden ✿"
+        script="beauty to care for, day after day ✿"
         headline={
           <>
-            Beauty Without
+            Beauty with
             <br />
-            <ScribbleUnderline>Extraction</ScribbleUnderline>
+            <ScribbleUnderline>Intention</ScribbleUnderline>
           </>
         }
-        subtitle="The jewelry industry mines the earth and fills drawers. GEA operates differently - lab-created stones, circular access, and in-house restoration that gives members more variety with less waste."
+        subtitle="Too many pieces sit unworn. Our starting point is simple: choose what feels like you, wear it often, and give it a little care. Quality worth keeping."
       />
 
       <TornPaperEdge className="max-w-[1440px] mx-auto" />
 
-      <SectionHeading label="The Reality" heading="What the Industry Won't Tell You" />
+      <SectionHeading label="Small Habits" heading="Make Every Piece Personal" />
       <DotGridTexture className="max-w-[1440px] mx-auto" dotSize={0.5} spacing={20}>
         <section className="px-5 sm:px-6 md:px-12 lg:px-16 pb-16">
           <StaggerContainer className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -76,21 +76,19 @@ const Sustainability = () => {
 
       <section className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pb-12">
         <p className="max-w-[780px] mx-auto text-center text-[11px] leading-relaxed text-muted-foreground font-sans">
-          These figures are directional and meant to show the scale of extraction and overbuying in traditional
-          jewelry, not a universal average for every brand or mine. The member benefit is simpler: less clutter,
-          fewer regret purchases, and more real wear from every piece.
+          Choose with intention, wear your favorites, and care for them between wears. Ask our concierge for material or sourcing details about a specific piece.
         </p>
       </section>
 
       <DiamondChainBorder className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16" />
 
-      <SectionHeading label="Our Approach" heading="The Circular Model" />
+      <SectionHeading label="Our Approach" heading="Choose. Wear. Care." />
       <section className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pb-12">
         <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <StaggerItem>
             <ValueBlock
-              title="Lab-Created Stones"
-              description="Every GEA piece features lab-created moissanite - high brilliance without the new mining footprint of traditional stone sourcing. Better optics for the look, lighter impact for the member."
+              title="Choose with Intention"
+              description="Start with what you love wearing. A piece that works with your wardrobe has more opportunities to become a favorite."
               className="bg-card"
               lucideIcon={Gem}
               label="Material 01"
@@ -98,8 +96,8 @@ const Sustainability = () => {
           </StaggerItem>
           <StaggerItem>
             <ValueBlock
-              title="Access Over Extra Purchasing"
-              description="A single piece in the GEA vault can serve many members across many looks. That means more styling range for you, without another impulse purchase or another drawer of barely-worn jewelry."
+              title="Make It Your Own"
+              description="Repeat a favorite, try a new combination, or build a fuller stack. Personal style can grow from the pieces already in your collection."
               className="bg-card"
               lucideIcon={Recycle}
               label="Material 02"
@@ -107,8 +105,8 @@ const Sustainability = () => {
           </StaggerItem>
           <StaggerItem>
             <ValueBlock
-              title="In-House Restoration"
-              description="Our atelier restores each piece between members with inspection, sanitization, and final polishing. Pieces stay in circulation longer, and members receive something that still feels elevated on arrival."
+              title="Care Between Wears"
+              description="Store each piece separately in its soft velvet pouch and follow its care guidance. Contact us if a piece needs attention."
               className="bg-card"
               lucideIcon={Wrench}
               label="Material 03"
@@ -120,7 +118,7 @@ const Sustainability = () => {
       <div className="max-w-[1440px] mx-auto px-5 sm:px-6 md:px-12 lg:px-16 pb-8 hidden md:block">
         <div className="max-w-md ml-auto">
           <MarginNote attribution="GEA Sustainability">
-            A single piece in our vault can replace multiple one-time purchases - that's the member math of access.
+            The most personal collection is one you enjoy wearing. Start there.
           </MarginNote>
         </div>
       </div>
@@ -137,13 +135,13 @@ const Sustainability = () => {
                 Wear with <ScribbleUnderline color="var(--brass)" delay={0.5}>Intention</ScribbleUnderline>
               </h2>
               <p className="text-[13px] text-[hsl(36,20%,75%)] font-sans max-w-[420px] mx-auto mb-10">
-                Wear more looks, buy fewer pieces, and keep your favorite when it earns a permanent place.
+                Choose a piece for your everyday, or a gift that feels like someone you love.
               </p>
               <Link
-                to="/how-it-works"
+                to="/browse?mode=stack"
                 className="inline-block border border-[hsl(36,25%,78%)] text-[hsl(36,25%,78%)] px-10 py-3.5 text-[11px] tracking-[0.2em] uppercase font-sans hover:bg-[hsl(36,25%,78%)] hover:text-[hsl(28,22%,34%)] transition-colors"
               >
-                See Membership
+                Build Your Stack
               </Link>
             </HandDrawnFrame>
           </AnimateIn>

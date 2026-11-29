@@ -42,98 +42,73 @@ import {
 
 const trustStandards = [
   {
-    icon: Shield,
-    title: "Sanitized & Sealed",
-    text: "Every piece moves through our 3-step sanitation ritual: inspect and restore, sanitize, then restore shine and polish before sealing.",
+    "icon": Shield,
+    "title": "Yours to Keep",
+    "text": "Buy the pieces you love and make them part of your everyday. No subscription is needed."
   },
   {
-    icon: Wrench,
-    title: "Repairs Included",
-    text: "Normal wear is on us. No questions, no fees. Transparent fixed-fee schedule for significant damage, disclosed before checkout.",
+    "icon": Wrench,
+    "title": "Mix Your Pieces",
+    "text": "Any eligible pieces can make up your 5- or 10-piece offer. Build your own combination."
   },
   {
-    icon: Truck,
-    title: "Secure Delivery",
-    text: "Tamper-evident sealed packaging, tracking updates at key scan points, and support response within 1 business day.",
+    "icon": Truck,
+    "title": "Soft Velvet Pouches",
+    "text": "Each piece has its own soft velvet pouch, with one GEA signature bag per order."
   },
   {
-    icon: Gem,
-    title: "Damage Clarity",
-    text: "No surprise fees. Ever. Normal wear = on us. Repairable damage = fixed fee, shown before checkout.",
+    "icon": Gem,
+    "title": "Quality Worth Keeping",
+    "text": "Choose the details you love. Ask us for material or care information for a specific piece."
   },
   {
-    icon: Ban,
-    title: "Cancel Anytime",
-    text: "No contracts. No commitments. No questions. Your member benefits stay attached even if you pause.",
-  },
+    "icon": Ban,
+    "title": "Here to Help",
+    "text": "For current shipping, return, exchange, or repair details, contact our concierge."
+  }
 ];
 
 const faqItems: FAQItem[] = [
   {
-    question: "When does my selection ship?",
-    answer:
-      "Your first selection ships within 2 business days of enrollment. Subsequent selections ship within 1 business day of receiving your return.",
+    "question": "What does GEA cost?",
+    "answer": "Choose 1 piece for $39.95, any 5 eligible pieces for $79.95 ($15.99 each), or any 10 for $119.95 (about $12 each)."
   },
   {
-    question: "How long can I keep a piece?",
-    answer:
-      "Your membership cycle renews every 30 days. Enjoy your pieces for the full cycle. At cycle end, use the prepaid return packaging for any pieces you are not keeping.",
+    "question": "Can I mix different pieces?",
+    "answer": "Yes. Mix any eligible pieces to create your own stack, choose gifts, or do a little of both."
   },
   {
-    question: "Can I refresh before my cycle ends?",
-    answer:
-      "Not at this time. GEA runs one curated shipment per cycle. When your cycle ends and your return is received, you can choose your next pieces.",
+    "question": "Do I need a subscription?",
+    "answer": "No. GEA is a jewelry shop. The pieces you buy are yours to keep."
   },
   {
-    question: "What if I want to keep a piece?",
-    answer:
-      "You keep 1 to 3 pieces per cycle, included at no additional cost — 1 with Seed, 2 with Blossom, 3 with Garden. Simply select 'Keep This Piece' in your dashboard. Want to keep even more? Keep any extra rental for 60% off list price, charged when you return the rest.",
+    "question": "I need a gift. Where do I start?",
+    "answer": "Start with Find Her Style in our gift edit. Think about the shapes, colors, and pieces she already reaches for."
   },
   {
-    question: "What if something gets damaged?",
-    answer:
-      "Normal wear and tear is covered — up to one affected piece per package. Our in-house atelier handles the restoration. If something happens, write us: our expert team always has a good solution.",
+    "question": "What is included in the packaging?",
+    "answer": "Each piece comes in its own soft velvet pouch. Each order includes one GEA signature bag."
   },
   {
-    question: "What if I don't like my selection?",
-    answer:
-      "Our 60-Day Adjustment means we'll work with you. Exchange for something different, adjust your style preferences, or speak with our team.",
+    "question": "When will my order arrive?",
+    "answer": "Contact our concierge for current shipping availability, costs, and delivery estimates for your destination."
   },
   {
-    question: "How is each piece prepared?",
-    answer:
-      "Every piece follows our 3-step Sanitized & Sealed ritual: inspect and restore, sanitize, then restore shine and polish before it is sealed for shipping.",
+    "question": "Can I return or exchange a piece?",
+    "answer": "Contact our concierge for current return and exchange terms before ordering. For an existing order, include your order details."
   },
   {
-    question: "Can I skip a month?",
-    answer:
-      "Yes. Pause your membership at any time from your account dashboard. Your tier, member status, and preferences are preserved. Resume when you're ready.",
+    "question": "What if a piece needs repair?",
+    "answer": "Send our concierge a photo and your order details. Ask about current repair options, availability, and costs."
   },
   {
-    question: "How does the cost-per-wear work?",
-    answer:
-      "Traditional jewelry purchases average $150+ per piece worn 3-5 times - that's $30+ per wear. With the Garden Membership at $85 per 10-piece cycle, your cost-per-wear drops fast. The more you wear, the smarter your access becomes.",
+    "question": "How do I care for my jewelry?",
+    "answer": "Follow the guidance for your specific piece, wipe gently with a soft dry cloth, and store pieces separately in their pouches."
   },
   {
-    question: "What is Keep Your Favorite?",
-    answer:
-      "Every cycle you keep 1 to 3 pieces from your rentals at no additional cost, depending on your tier (Seed 1, Blossom 2, Garden 3). Fall for more? Keep any extra rental for 60% off list price, charged when you return the rest - and add an extra rental item anytime for $15. Over time, build a curated collection through real experience, not impulse.",
-  },
-  {
-    question: "What happens in my first month?",
-    answer:
-      "Your first selection ships within 2 business days of enrollment. Members receive priority access to the vault. Your 60-Day Adjustment means if the first selection doesn't resonate, we'll work with you to find what does.",
-  },
-  {
-    question: "Is there a commitment period?",
-    answer:
-      "No. Every GEA membership is month-to-month with no long-term commitment. Cancel anytime from your account dashboard - no fees, no penalties, no questions. Your member benefits remain attached to your account.",
-  },
-  {
-    question: "What materials are used?",
-    answer:
-      "Crafted in 316L stainless steel - surgical-grade, tarnish-resistant, and hypoallergenic. Every piece is professionally cleaned, inspected, and restored between members. Water-resistant under normal wear.",
-  },
+    "question": "What materials are used?",
+    "answer": "Materials vary by piece. Check the product details and contact us before buying if you need clarification or have a sensitivity."
+  }
 ];
 
 const HowItWorks = () => {
@@ -143,7 +118,7 @@ const HowItWorks = () => {
     <PageLayout>
       <PageHero
         label="The Process ✿"
-        script="five steps to your first bloom ✿"
+        script="five steps to make it yours ✿"
         headline={
           <>
             <ScribbleUnderline>Effortless</ScribbleUnderline> by
@@ -151,7 +126,7 @@ const HowItWorks = () => {
             Design
           </>
         }
-        subtitle="Five steps between you and curated high-design jewelry. Just access - for every version of you."
+        subtitle="A personal gift. A fuller stack. Choose the pieces you love, with quality worth keeping and room to make them your own."
         heroMobileCompact
       />
 
@@ -159,9 +134,9 @@ const HowItWorks = () => {
 
       <div id="tiers">
         <SectionHeading
-          label="Choose Your Tier ✿"
-          heading="Your Level of Access"
-          script="pick your pace — keep 1 to 3 each cycle ✿"
+          label="Choose Your Pieces ✿"
+          heading="A Little. Or a Little More."
+          script="mix any eligible pieces — every one is yours ✿"
           className="section-heading-your-level"
         />
       </div>
@@ -169,11 +144,7 @@ const HowItWorks = () => {
         <div className="mb-8 hidden justify-center md:flex">
           <HandDrawnRect className="max-w-md">
             <p className="text-center font-sans text-[12px] leading-relaxed text-muted-foreground">
-              Founding price from{" "}
-              <MarkerCircle color="var(--tag-red)">
-                <span className="font-semibold text-foreground">$35/mo</span>
-              </MarkerCircle>{" "}
-              <span className="line-through">$55</span> — Seed pricing, your founding rate locked in for life
+              A fuller stack without the big price tag. Mix any eligible pieces for the offer that suits you.
             </p>
           </HandDrawnRect>
         </div>
@@ -186,9 +157,9 @@ const HowItWorks = () => {
       />
 
       <SectionHeading
-        label="How Access Works ✿"
-        heading="Choose. Receive. Wear. Keep. Refresh."
-        script="five little steps, zero burden ✿"
+        label="How It Works ✿"
+        heading="Choose. Mix. Receive. Wear. Keep."
+        script="five little steps, all your own ✿"
         headingMobile
         className="section-heading-how-it-works"
         labelClassName="section-heading-how-it-works-label"
@@ -198,31 +169,31 @@ const HowItWorks = () => {
           <StepBlock
             number="01"
             title="Choose"
-            description="Browse our curated vault and select the pieces that speak to your moment."
+            description="Start with a personal gift or a piece for yourself. Browse the edit that fits your moment."
             icon={Hand}
           />
           <StepBlock
             number="02"
-            title="Receive"
-            description="Your selections typically arrive within 2-5 business days, restored and sealed in our signature packaging — with a free gift in every delivery: earring backs and hypoallergenic comfort patches, so your lobes stay happy and beautiful. Usage instructions arrive with your first shipment email."
+            title="Mix"
+            description="Choose 1 for $39.95, any 5 eligible pieces for $79.95, or any 10 for $119.95. Mix gifts and pieces for yourself."
             icon={Package}
           />
           <StepBlock
             number="03"
-            title="Wear"
-            description="Style them for your life - the event, the meeting, the dinner, the everyday."
+            title="Receive"
+            description="Every piece has its own soft velvet pouch, with one GEA signature bag per order. Ask us for current delivery details."
             icon={Sparkles}
           />
           <StepBlock
             number="04"
-            title="Keep Your Favorites"
-            description="Keep 1 to 3 pieces each cycle, included with your tier. Want an extra? Keep any rental for 60% off list price, charged when you return the rest."
+            title="Wear"
+            description="Try your new combination for the meeting, dinner, the weekend, or an ordinary day that deserves a little something."
             icon={Heart}
           />
           <StepBlock
             number="05"
-            title="Refresh"
-            description="Return when your email says it's time — or earlier via concierge@geagems.com. Your Monthly Code arrives with each new cycle and unlocks your next set."
+            title="Keep"
+            description="Every piece you buy is yours. Wear it your way, care for it between wears, and make it part of your collection."
             icon={RefreshCw}
           />
         </div>
@@ -242,25 +213,19 @@ const HowItWorks = () => {
               <CircleEmphasis color="var(--tag-red)">Favorite</CircleEmphasis>
             </h3>
             <p className="step-detail-description relative z-[1] font-sans text-[12px] leading-relaxed text-muted-foreground">
-              Keep 1 to 3 pieces per cycle at no additional cost, by tier. Want
-              an extra? Keep any rental for <ScriptNumber>60%</ScriptNumber> off
-              list price, charged when you return the rest. Experience jewelry in real life,
-              then build your collection through discovery.
+              One piece is $39.95. A 5-piece offer is $79.95 — $15.99 each. Choose 10 for $119.95 — about $12 each. Mix any eligible pieces into a combination that feels like you.
             </p>
           </div>
           <div className="step-detail-card-mobile relative h-full overflow-hidden border border-border bg-card p-8">
             <GrainOverlay opacity={0.03} />
             <OrganicBlobTag variant="coastal" className="mb-4">
-              Restored Between Every Wear
+              A Little Ceremony
             </OrganicBlobTag>
             <h3 className="step-detail-title relative z-[1] mb-4 font-serif text-xl font-semibold tracking-[0.02em] md:text-2xl">
-              Sanitized & Sealed Protocol
+              Made Personal
             </h3>
             <p className="step-detail-description relative z-[1] font-sans text-[12px] leading-relaxed text-muted-foreground">
-              Our atelier follows a 3-step ritual: inspect and restore every
-              detail, sanitize for hygienic wear, then restore shine and polish
-              before sealing. What arrives at your door looks styled, finished,
-              and ready to wear.
+              Choose with someone in mind: her favorite shapes, the colors she wears, a detail she would notice. Each piece has its own soft velvet pouch; each order has one GEA signature bag.
             </p>
           </div>
         </MobileCarousel>
@@ -279,8 +244,7 @@ const HowItWorks = () => {
               </ScribbleUnderline>
             </h2>
             <p className="mx-auto mb-10 max-w-content font-sans text-[13px] leading-relaxed text-muted-foreground">
-              Three memberships. One philosophy: more beauty, less burden.
-              Every membership includes protection, care, and free shipping.
+              One philosophy: quality worth keeping. Choose a single favorite, a fuller stack, or personal gifts for the people you love.
             </p>
             <TrustStrip variant="full" />
           </HandDrawnFrame>
@@ -292,29 +256,26 @@ const HowItWorks = () => {
         <div className="relative z-[1] mx-auto max-w-[1440px] px-5 py-16 text-center sm:px-6 md:px-12 md:py-24 lg:px-16">
           <WaxSeal size={40} className="mx-auto mb-4" />
           <p className="mb-4 font-sans text-[10px] uppercase tracking-[0.4em] text-[hsl(36,25%,78%)]">
-            Limited Invitation
+            A Personal Starting Point
           </p>
           <h2 className="mb-4 font-serif text-2xl font-medium tracking-[0.04em] text-[hsl(36,33%,93%)] md:text-3xl lg:text-4xl">
-            Member Access
+            Find Her Style
           </h2>
           <p className="mx-auto mb-10 max-w-content font-sans text-[13px] leading-relaxed text-[hsl(36,20%,75%)]">
-            We are opening our doors to members who believe style is not about
-            owning more - it is about becoming more. Launch pricing, early
-            access, priority selection, and member benefits - attached to your
-            account from day one.
+            Not sure what to give? Start with what she already loves. Explore the gift edit for pieces that feel like her.
           </p>
           <Link
-            to="/how-it-works#tiers"
+            to="/browse?mode=gift"
             className="inline-block border px-10 py-3.5 font-sans text-[11px] uppercase tracking-[0.2em] text-[#faf4e8] transition-transform hover:-translate-y-0.5"
             style={{ background: "var(--poppy)", borderColor: "var(--poppy-deep)", boxShadow: "4px 4px 0 var(--poppy-deep)" }}
           >
-            Join Now ✿
+            Find Her Style ✿
           </Link>
         </div>
       </section>
 
       <BloomDivider />
-      <SectionHeading label="Your Guarantee ✿" heading="The 5 Trust Standards" script="so you can play without worry ✿" />
+      <SectionHeading label="The Details ✿" heading="Five Things to Know" script="a clear place to begin ✿" />
       <DotGridTexture className="mx-auto max-w-[1440px]" dotSize={0.5} spacing={22}>
         <section className="px-5 pb-16 sm:px-6 md:px-12 lg:px-16">
           <div className="flex flex-col gap-2 md:hidden">
@@ -338,7 +299,7 @@ const HowItWorks = () => {
               >
                 <div className="mb-4 flex items-center justify-between">
                   <span className="font-sans text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-                    Trust {String(idx + 1).padStart(2, "0")}
+                    Detail {String(idx + 1).padStart(2, "0")}
                   </span>
                   <item.icon className="h-5 w-5 stroke-[1.3] text-foreground" />
                 </div>
@@ -355,16 +316,14 @@ const HowItWorks = () => {
       </DotGridTexture>
 
       <div className="mx-auto hidden max-w-[1440px] px-5 pb-8 sm:px-6 md:flex md:px-12 lg:px-16">
-        <WashiTapeNote label="TRUST PROMISE" tapeColor="var(--seafoam)" rotation={-1}>
+        <WashiTapeNote label="A SMALL RITUAL" tapeColor="var(--seafoam)" rotation={-1}>
           <p className="font-serif text-sm italic leading-relaxed text-foreground/80">
-            "No surprise fees. No hidden costs. That&apos;s not a policy - it&apos;s
-            a principle."
+            "The joy is in choosing something that feels like you."
           </p>
         </WashiTapeNote>
         <div className="max-w-md">
           <MarginNote attribution="GEA Care Team">
-            Every piece that returns to our atelier is treated as if it were
-            brand new. That&apos;s the standard.
+            For care guidance, tell us which piece you own. We can help you find the right next step.
           </MarginNote>
         </div>
       </div>
@@ -380,8 +339,7 @@ const HowItWorks = () => {
         <div className="mt-10 flex justify-center">
           <SketchyBorderCard label="EDITOR'S NOTE" pathVariant={1} className="max-w-lg">
             <p className="font-serif text-sm italic leading-relaxed text-foreground/80">
-              "Access should feel elevated, transparent, and easy to trust from
-              the very first cycle."
+              "A full stack, a thoughtful gift, a favorite for every day. Start with what feels personal."
             </p>
           </SketchyBorderCard>
         </div>

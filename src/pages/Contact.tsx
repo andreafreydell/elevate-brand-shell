@@ -15,10 +15,10 @@ import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
 const topicPresets = {
-  membership: {
-    label: "Membership",
-    subject: "Membership Question",
-    message: "Hi GEA team,\n\nI have a question about membership, pricing, or how the cycle works.\n",
+  shopping: {
+    label: "Shopping",
+    subject: "Shopping Question",
+    message: "Hi GEA team,\n\nI have a question about a piece, a gift, or building a stack.\n",
   },
   press: {
     label: "Press",
@@ -48,7 +48,8 @@ const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const topicParam = searchParams.get("topic") as keyof typeof topicPresets | null;
+  const requestedTopic = searchParams.get("topic");
+  const topicParam = (requestedTopic === "membership" ? "shopping" : requestedTopic) as keyof typeof topicPresets | null;
 
   useEffect(() => {
     if (!topicParam || !(topicParam in topicPresets)) {
@@ -107,7 +108,7 @@ const Contact = () => {
             for <ScribbleUnderline>You</ScribbleUnderline>
           </>
         }
-        subtitle="Whether it's membership, press, repair support, or a Next Chapter question, send us a note and we'll route it to the right person."
+        subtitle="Choosing a gift, building a stack, or checking an order? Ask us about pieces, care, shipping, returns, or current offers. Press and partnership notes are welcome too."
       />
 
       <TornPaperEdge className="max-w-[1440px] mx-auto" />
