@@ -35,6 +35,9 @@ interface CartStore {
   checkoutCurrency: string | null;
   isLoading: boolean;
   isSyncing: boolean;
+  /** Bag drawer visibility, shared so add-to-bag nudges can open it. Not persisted. */
+  drawerOpen: boolean;
+  setDrawerOpen: (open: boolean) => void;
   addItem: (item: Omit<CartItem, 'lineId' | 'cartKey'>) => Promise<void>;
   updateQuantity: (cartKey: string, quantity: number) => Promise<void>;
   removeItem: (cartKey: string) => Promise<void>;
@@ -67,6 +70,8 @@ export const useCartStore = create<CartStore>()(
       checkoutCurrency: null,
       isLoading: false,
       isSyncing: false,
+      drawerOpen: false,
+      setDrawerOpen: (open) => set({ drawerOpen: open }),
 
       addItem: async (item) => {
         if(get().isLoading || get().isSyncing) throw new Error('Please wait for your bag to finish updating.');
@@ -163,7 +168,7 @@ export const useCartStore = create<CartStore>()(
           const result = await removeLineFromShopifyCart(cartId, item.lineId);
           if (result.success) {
             const newItems = get().items.filter(i => i.cartKey !== cartKey);
-            newItems.length === 0 ? clearCart() : set({ items: newItems, checkoutSubtotalCents: null });
+            if (newItems.length === 0) clearCart(); else set({ items: newItems, checkoutSubtotalCents: null });
             if(newItems.length) await get().syncCart(true);
           } else if (result.cartNotFound) { clearCart(); } else { throw new Error('Your bag could not be updated.'); }
         } catch (error) {
@@ -192,6 +197,13 @@ export const useCartStore = create<CartStore>()(
             const line = lines.find((line: {id:string})=>line.id===item.lineId);
             return line ? {...item, quantity:line.quantity, price:line.merchandise.price} : item;
           });
+          // Shopify caps a line at available stock; tell the shopper instead of silently changing the bag.
+          for (const item of items) {
+            const before = get().items.find(i => i.cartKey === item.cartKey);
+            if (before && item.quantity < before.quantity) {
+              toast.info(`Only ${item.quantity} of ${item.product.node.title} available. Your bag was updated.`, { position: 'top-center' });
+            }
+          }
           const represented=matchesRetailCart(items, lines, cart.totalQuantity);
           const hasSellingPlan=lines.some((line:{sellingPlanAllocation?:unknown})=>Boolean(line.sellingPlanAllocation));
           set({ items, checkoutUrl:cart.checkoutUrl || get().checkoutUrl,

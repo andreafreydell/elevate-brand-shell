@@ -85,8 +85,9 @@ export async function verifyShopifyWebhook(req: Request, rawBody: string) {
   ].filter((value): value is string => Boolean(value));
 
   if (candidates.length === 0) {
-    console.warn("No Shopify signing secret set; skipping HMAC verification.");
-    return true;
+    // Fail closed: an unsigned order webhook must never reserve stock or enroll members.
+    console.error("No Shopify signing secret set; rejecting webhook.");
+    return false;
   }
 
   for (const secret of candidates) {

@@ -116,7 +116,7 @@ const Index = () => {
         </WashiTapeNote>
         <div className="max-w-md">
           <MarginNote attribution="The GEA Details">
-            Choose any eligible jewelry from our 2026 collection. Mix your own selection; the offer follows your piece count.
+            Choose any eligible jewelry. Mix your own selection; the offer follows your piece count.
           </MarginNote>
         </div>
       </div>

@@ -6,6 +6,8 @@ import { toast } from "sonner";
 import { WishlistHeart } from "@/components/wishlist/WishlistHeart";
 import { INCLUDED_LABEL } from "@/lib/memberIncluded";
 import { isRetailJewelry } from "@/lib/retailOffer";
+import { showAddedToBag } from "@/components/retail/addedToBag";
+import { Loader2 } from "lucide-react";
 
 /** Append width param to Shopify CDN URLs for optimized loading */
 function optimizeShopifyImage(url: string, width: number): string {
@@ -43,7 +45,37 @@ export const ProductCard = ({
   const variant = product.node.variants.edges[0]?.node;
   const price = product.node.priceRange.minVariantPrice;
   const showIncluded = false;
-  const displayPrice = isRetailJewelry(product) ? "$39.95" : `$${parseFloat(price.amount).toFixed(2)}`;
+  const eligible = isRetailJewelry(product);
+  const displayPrice = eligible ? "$39.95" : `$${parseFloat(price.amount).toFixed(2)}`;
+  // Shopify names the only variant of a single-option product "Default Title";
+  // anything else needs a size/finish choice on the product page.
+  const canQuickAdd = eligible && Boolean(variant?.availableForSale) && variant?.title === "Default Title";
+  const addItem = useCartStore((state) => state.addItem);
+  const [adding, setAdding] = useState(false);
+
+  const handleQuickAdd = async () => {
+    if (!variant || adding) return;
+    setAdding(true);
+    try {
+      await addItem({
+        product,
+        variantId: variant.id,
+        variantTitle: variant.title,
+        price: variant.price,
+        quantity: 1,
+        selectedOptions: variant.selectedOptions ?? [],
+      });
+      showAddedToBag({
+        title: product.node.title,
+        imageUrl: product.node.images.edges[0]?.node.url ? optimizeShopifyImage(product.node.images.edges[0].node.url, 120) : undefined,
+        productType: product.node.productType,
+      });
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not add this piece. Please try again.", { position: "top-center" });
+    } finally {
+      setAdding(false);
+    }
+  };
 
   // Use up to the first three product images for the hover slideshow
   const slideshowImages = product.node.images.edges.slice(0, 3).map((edge) => edge.node);
@@ -77,8 +109,9 @@ export const ProductCard = ({
   }, []);
 
   return (
-    <Link to={`/product/${product.node.handle}`} className="group block">
+    <div className="group block">
       <div className="border border-border bg-card overflow-hidden">
+        <Link to={`/product/${product.node.handle}`} className="block">
         <div
           className="relative aspect-square overflow-hidden"
           onMouseEnter={startSlideshow}
@@ -120,7 +153,7 @@ export const ProductCard = ({
             </div>
           )}
         </div>
-        <div className="p-5 space-y-2.5">
+        <div className="p-5 pb-3 space-y-2.5">
           {variant?.sku && (
             <p
               className="font-sans text-[9px] tracking-[0.22em] uppercase text-muted-foreground/80 cursor-pointer hover:text-muted-foreground select-all"
@@ -139,15 +172,37 @@ export const ProductCard = ({
           {showIncluded ? (
             <p className="text-sm" style={{ color: "var(--poppy-deep)" }}>{INCLUDED_LABEL}</p>
           ) : (
-            <p className="text-sm text-muted-foreground">{displayPrice}</p>
+            <p className="text-sm text-muted-foreground">
+              {displayPrice}
+              {eligible && (
+                <span className="block whitespace-nowrap font-sans text-[11px] tracking-[0.02em] sm:ml-2 sm:inline" style={{ color: "var(--poppy-deep)" }}>
+                  $15.99 in any 5
+                </span>
+              )}
+            </p>
           )}
-          <span
-            className="block w-full border border-foreground text-foreground py-2.5 text-xs tracking-[0.2em] uppercase font-sans text-center group-hover:bg-foreground group-hover:text-hero-text transition-colors duration-200"
-          >
-            View Product
-          </span>
+        </div>
+        </Link>
+        <div className="px-5 pb-5">
+          {canQuickAdd ? (
+            <button
+              type="button"
+              onClick={handleQuickAdd}
+              disabled={adding}
+              className="flex w-full items-center justify-center gap-2 whitespace-nowrap border border-foreground text-foreground py-2.5 text-[10px] tracking-[0.14em] sm:text-xs sm:tracking-[0.2em] uppercase font-sans text-center hover:bg-foreground hover:text-hero-text transition-colors duration-200 disabled:opacity-60"
+            >
+              {adding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : "Add to Stack"}
+            </button>
+          ) : (
+            <Link
+              to={`/product/${product.node.handle}`}
+              className="block w-full border border-foreground text-foreground py-2.5 text-xs tracking-[0.2em] uppercase font-sans text-center group-hover:bg-foreground group-hover:text-hero-text transition-colors duration-200"
+            >
+              {eligible && variant?.availableForSale && variant.title !== "Default Title" ? "Choose Options" : "View Product"}
+            </Link>
+          )}
         </div>
       </div>
-    </Link>
+    </div>
   );
 };

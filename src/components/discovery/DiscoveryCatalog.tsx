@@ -6,13 +6,43 @@ import { ProductFilters, applyFilters, type FilterState } from "@/components/Pro
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { loadEligibleCatalog } from "@/lib/eligibleCatalog";
-import { getCatalogStyles, matchesProductStyle, normalizeStyleValue } from "@/lib/discoveryStyles";
+import { getCatalogStyles, getProductStyles, matchesProductStyle, normalizeStyleValue } from "@/lib/discoveryStyles";
+import { type ShopifyProduct } from "@/lib/shopify";
+import { useCartStore } from "@/stores/cartStore";
+import { eligibleQuantity } from "@/lib/retailOffer";
+import { StackMeter } from "@/components/retail/StackMeter";
+import { StackBar } from "@/components/retail/StackBar";
 
 export type DiscoveryMode = "gift" | "stack" | "all";
 const EMPTY_FILTERS: FilterState = {
   color: "", style: "", occasion: "", material: "", accentColor: "", stackingRole: "", sort: "",
 };
 const DISPLAY_PAGE_SIZE = 48;
+
+/**
+ * One cover image per style, taken from real catalog products whose outfit_style
+ * lists that style. Prefers a product that leads with the style and avoids
+ * reusing the same piece across tiles.
+ */
+function styleCovers(products: ShopifyProduct[], styles: Array<{ value: string }>): Map<string, string> {
+  const covers = new Map<string, string>();
+  const used = new Set<string>();
+  const imageOf = (product: ShopifyProduct) => product.node.images.edges[0]?.node.url;
+  for (const { value } of styles) {
+    const withStyle = products.filter((product) => imageOf(product) && !used.has(product.node.id) && matchesProductStyle(product, value));
+    const lead = withStyle.find((product) => normalizeStyleValue(getProductStyles(product)[0] ?? "") === value) ?? withStyle[0];
+    if (!lead) continue;
+    used.add(lead.node.id);
+    try {
+      const url = new URL(imageOf(lead)!);
+      url.searchParams.set("width", "320");
+      covers.set(value, url.toString());
+    } catch {
+      covers.set(value, imageOf(lead)!);
+    }
+  }
+  return covers;
+}
 
 export function DiscoveryCatalog({ mode }: { mode: DiscoveryMode }) {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -25,8 +55,10 @@ export function DiscoveryCatalog({ mode }: { mode: DiscoveryMode }) {
     staleTime: 5 * 60 * 1000,
     retry: 1,
   });
-  const products = catalog.data ?? [];
+  const products = useMemo(() => catalog.data ?? [], [catalog.data]);
   const styles = useMemo(() => getCatalogStyles(products), [products]);
+  const covers = useMemo(() => styleCovers(products, styles), [products, styles]);
+  const stackQuantity = useCartStore((state) => eligibleQuantity(state.items));
   const matching = useMemo(
     () => applyFilters(products.filter((product) => matchesProductStyle(product, selectedStyle)), filters),
     [products, selectedStyle, filters],
@@ -88,39 +120,60 @@ export function DiscoveryCatalog({ mode }: { mode: DiscoveryMode }) {
       ) : (
         <>
           <div className="mb-8">
-            <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-3 font-sans">
-              {mode === "gift" ? "A little like her" : mode === "stack" ? "Make it your own" : "The Collection"}
-            </p>
-            <h2 className="font-serif text-2xl md:text-3xl mb-3">
-              {mode === "gift" ? "Start with her style" : mode === "stack" ? "Start with your style" : "Explore by style"}
-            </h2>
-            <p className="text-sm text-muted-foreground max-w-xl">
-              {mode === "gift"
-                ? "Choose a style that feels like her, then explore the pieces."
-                : mode === "stack"
-                  ? "Choose a starting point. Mix any pieces you love and add them to your bag."
-                  : "Follow a style you love, or discover every available piece."}
-            </p>
-            <div className="flex flex-wrap gap-2 mt-6" role="group" aria-label="Style">
-              <button
-                type="button"
-                aria-pressed={!selectedStyle}
-                onClick={() => selectStyle("")}
-                className={`border px-4 py-2 text-xs transition-colors ${!selectedStyle ? "border-foreground bg-foreground text-background" : "border-border text-foreground hover:bg-secondary"}`}
-              >
-                All styles
-              </button>
-              {styles.map(({ value, label, count }) => (
-                <button
-                  type="button"
-                  key={value}
-                  aria-pressed={selectedStyle === value}
-                  onClick={() => selectStyle(value)}
-                  className={`border px-4 py-2 text-xs transition-colors ${selectedStyle === value ? "border-foreground bg-foreground text-background" : "border-border text-foreground hover:bg-secondary"}`}
-                >
-                  {label} <span className="ml-1 opacity-60">({count})</span>
-                </button>
-              ))}
+            <div className="grid gap-6 md:grid-cols-[1fr_minmax(300px,380px)] md:items-end">
+              <div>
+                <p className="text-xs tracking-[0.3em] uppercase text-muted-foreground mb-3 font-sans">
+                  {mode === "gift" ? "A little like her" : mode === "stack" ? "Make it your own" : "The Collection"}
+                </p>
+                <h2 className="font-serif text-2xl md:text-3xl mb-3">
+                  {mode === "gift" ? "Start with her style" : mode === "stack" ? "Start with your style" : "Explore by style"}
+                </h2>
+                <p className="text-sm text-muted-foreground max-w-xl">
+                  {mode === "gift"
+                    ? "Pick the style that sounds like her. Every piece mixes into the same offer."
+                    : mode === "stack"
+                      ? "Choose a starting point, then layer. Any 5 pieces are $15.99 each."
+                      : "Follow a style you love, or discover every available piece."}
+                </p>
+              </div>
+              <div className="border border-border bg-card px-4 py-4">
+                <StackMeter quantity={stackQuantity} />
+              </div>
+            </div>
+
+            <div
+              className="-mx-6 mt-8 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-3 md:mx-0 md:scroll-px-0 md:grid md:grid-cols-7 md:overflow-visible md:px-0"
+              role="group"
+              aria-label="Style"
+            >
+              {[{ value: "", label: "All styles", count: products.length }, ...styles].map(({ value, label, count }) => {
+                const active = selectedStyle === value;
+                const cover = value ? covers.get(value) : undefined;
+                return (
+                  <button
+                    type="button"
+                    key={value || "all"}
+                    aria-pressed={active}
+                    onClick={() => selectStyle(value)}
+                    className={`group w-[112px] shrink-0 snap-start text-left md:w-auto ${active ? "" : "opacity-90 hover:opacity-100"}`}
+                  >
+                    <span
+                      className={`relative block aspect-[4/5] overflow-hidden border ${active ? "border-foreground" : "border-border"}`}
+                      style={active ? { boxShadow: "3px 3px 0 var(--poppy)" } : undefined}
+                    >
+                      {cover ? (
+                        <img src={cover} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />
+                      ) : (
+                        <span className="flex h-full w-full items-center justify-center bg-foreground px-2 text-center font-serif text-lg text-background">
+                          {value ? label : "Every piece"}
+                        </span>
+                      )}
+                    </span>
+                    <span className={`mt-2 block font-sans text-[11px] leading-tight ${active ? "text-foreground font-medium" : "text-foreground/80"}`}>{label}</span>
+                    <span className="block font-sans text-[10px] text-muted-foreground">{count} pieces</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -170,6 +223,7 @@ export function DiscoveryCatalog({ mode }: { mode: DiscoveryMode }) {
           )}
         </>
       )}
+      <StackBar />
     </section>
   );
 }

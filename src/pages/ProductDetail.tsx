@@ -23,7 +23,9 @@ import { Loader2, Shield, Package, ChevronLeft, ChevronRight } from "lucide-reac
 import { toast } from "sonner";
 import { WishlistHeart } from "@/components/wishlist/WishlistHeart";
 import { INCLUDED_LABEL } from "@/lib/memberIncluded";
-import { isRetailJewelry } from "@/lib/retailOffer";
+import { isRetailJewelry, eligibleQuantity } from "@/lib/retailOffer";
+import { StackMeter } from "@/components/retail/StackMeter";
+import { showAddedToBag } from "@/components/retail/addedToBag";
 
 interface Metafield {
   key: string;
@@ -82,6 +84,7 @@ const ProductDetail = () => {
   const [siblings, setSiblings] = useState<Array<{ handle: string; title: string }>>([]);
   const [adding, setAdding] = useState(false);
   const addItem = useCartStore((state) => state.addItem);
+  const stackQuantity = useCartStore((state) => eligibleQuantity(state.items));
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -226,10 +229,10 @@ const ProductDetail = () => {
         quantity: 1,
         selectedOptions: variant.selectedOptions,
       });
-      toast.success("Added to cart", { position: "top-center" });
+      showAddedToBag({ title: product.title, imageUrl: images[0]?.node.url, productType: product.productType });
     } catch (error) {
       console.error(error);
-      toast.error("Could not add to cart");
+      toast.error(error instanceof Error ? error.message : "Could not add this piece. Please try again.", { position: "top-center" });
     } finally {
       setAdding(false);
     }
@@ -395,9 +398,11 @@ const ProductDetail = () => {
                   </>
                 )}
               </div>
-              {isRetailJewelry({node:product}) && <p className="text-[10px] tracking-[0.15em] font-sans text-muted-foreground mb-4 md:mb-6">
-                5 pieces $79.95 · 10 pieces $119.95 · Mix eligible pieces
-              </p>}
+              {isRetailJewelry({node:product}) && (
+                <div className="border border-border bg-card px-4 py-4 mt-3 mb-5 md:mb-6">
+                  <StackMeter quantity={stackQuantity} />
+                </div>
+              )}
 
               {product.options.length > 0 && product.options[0].name !== "Title" && (
                 <div className="space-y-4 mb-6">
@@ -443,16 +448,13 @@ const ProductDetail = () => {
                   disabled={!variant?.availableForSale || adding}
                   className="block w-full border border-foreground bg-foreground py-3.5 text-center text-[11px] tracking-[0.25em] uppercase font-sans text-background transition-colors hover:bg-transparent hover:text-foreground disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {adding ? "Adding…" : "Add to Cart"}
+                  {adding ? "Adding…" : variant?.availableForSale ? "Add to Bag" : "Sold Out"}
                 </button>
-                <p className="text-[10px] leading-relaxed text-muted-foreground font-sans">
-                  Subscribed? Your tier's pieces are <span className="text-foreground">free</span> — up to the number you signed up for. Each extra piece is just <span className="text-foreground">+$15</span>.
-                </p>
                 <Link
-                  to="/how-it-works"
+                  to="/browse?mode=stack"
                   className="block w-full border border-foreground py-3.5 text-center text-[11px] tracking-[0.25em] uppercase font-sans text-foreground transition-colors hover:bg-foreground hover:text-background"
                 >
-                  Find Her Style
+                  Keep Building Your Stack
                 </Link>
                 <Link
                   to="/how-it-works"

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Check, Gift, Heart, Sparkles } from "lucide-react";
 import { ScribbleUnderline } from "@/components/craft/ScribbleUnderline";
+import { money, stackSavingsCents } from "@/lib/retailOffer";
 
 const steps = [
   { number: "01", title: "Find her style", description: "Start with the shapes, colors, and little details she already loves." },
@@ -9,9 +10,15 @@ const steps = [
   { number: "03", title: "Give, wear, enjoy", description: "Each piece arrives in a soft velvet pouch, with one signature bag per order." },
 ];
 const offers = [
-  { name: "One Perfect Piece", label: "1 Piece", price: "$39.95", perPiece: "$39.95 per piece", detail: "A thoughtful gift, or the piece your stack is missing.", route: "/browse?mode=gift", highlighted: false },
-  { name: "A Fuller Stack", label: "5 Pieces", price: "$79.95", perPiece: "$15.99 per piece", detail: "A few for her, a few for you. Make your own mix.", route: "/browse?mode=stack", highlighted: false },
-  { name: "Room to Play", label: "10 Pieces", price: "$119.95", perPiece: "about $12 per piece", detail: "More layers, more possibilities. Our best value.", route: "/browse?mode=stack", highlighted: true },
+  { name: "One Perfect Piece", label: "1 Piece", price: "$39.95", perPiece: "$39.95 per piece", script: "a little something ✿", detail: "A thoughtful gift, or the piece your stack is missing.", route: "/browse?mode=gift", highlighted: false },
+  { name: "A Fuller Stack", label: "5 Pieces", price: "$79.95", perPiece: "$15.99 per piece", script: `you save ${money(stackSavingsCents(5))} ✿`, detail: "A few for her, a few for you. Make your own mix.", route: "/browse?mode=stack", highlighted: false },
+  { name: "Room to Play", label: "10 Pieces", price: "$119.95", perPiece: "about $12 per piece", script: `you save ${money(stackSavingsCents(10))} ✿`, detail: "Five more pieces for just $40 more. Our best value.", route: "/browse?mode=stack", highlighted: true },
+];
+// The hero price ladder: the whole offer, readable in one glance.
+const ladder = [
+  { pieces: "1 piece", total: "$39.95", each: "a perfect gift" },
+  { pieces: "5 pieces", total: "$79.95", each: "$15.99 each" },
+  { pieces: "10 pieces", total: "$119.95", each: "about $12 each" },
 ];
 const assurances = [
   { icon: Gift, text: "Thoughtful Gifts" },
@@ -173,22 +180,54 @@ export const LandingScrollVideoHero = () => {
       <div className="relative z-[1] -mt-[100vh] transform-gpu isolate px-5 sm:px-6 md:px-12 lg:px-16 [backface-visibility:hidden]">
         <section className="mx-auto flex min-h-screen max-w-[760px] flex-col items-center justify-center py-24 text-center">
           <div className={`${scrim} px-6 py-8 md:px-10 md:py-10`}>
-            <p className="mb-4 font-sans text-[10px] uppercase tracking-[0.4em] text-foreground md:mb-7">
-              Jewelry for Giving &amp; Keeping
+            <p className="mb-4 font-sans text-[10px] uppercase tracking-[0.28em] text-foreground md:mb-6 md:tracking-[0.4em]">
+              Gifts for Her <span aria-hidden="true" style={{ color: "var(--poppy-deep)" }}>✿</span> A Stack for You
             </p>
-            <h1 className="hero-display mb-4 whitespace-pre-line text-foreground md:mb-6">
-              Something beautiful for her.{"\n"}
-              A fuller stack for you.{"\n"}
+            <h1
+              className="hero-display mb-4 whitespace-pre-line text-foreground md:mb-5"
+              style={{ fontSize: "clamp(2.25rem, 4.2vw, 3.6rem)" }}
+            >
+              Something beautiful for{"\n"}
               <ScribbleUnderline color="var(--brass)" delay={0.2}>
-                Quality worth keeping.
-              </ScribbleUnderline>
+                every woman
+              </ScribbleUnderline>{" "}
+              on your list.
             </h1>
-            <p className="mx-auto mb-6 max-w-[440px] font-sans text-[12px] leading-relaxed text-foreground md:text-[13px]">
-              Thoughtful gifts that suit her style. More ways to wear yours, without overspending.
+            <p className="mx-auto mb-6 max-w-[440px] font-sans text-[12px] leading-relaxed text-foreground md:mb-7 md:text-[13px]">
+              Stackable jewelry made to be worn and kept. Mix any pieces — the more you choose, the less each one costs.
             </p>
-            <p className="mx-auto mb-7 max-w-[460px] text-[1.3rem] md:text-[1.5rem]" style={{ fontFamily: "var(--font-script)", color: "var(--poppy-deep)" }}>
-              her style. your stack. all yours ✿
-            </p>
+
+            <Link
+              to="/browse?mode=gift"
+              aria-label="Shop the offer: 1 piece $39.95, 5 pieces $79.95, 10 pieces $119.95"
+              className="group mx-auto mb-7 grid max-w-[520px] grid-cols-3 border border-foreground/25 bg-[hsl(36_33%_96%_/_0.75)] text-foreground transition-colors hover:border-foreground/50"
+            >
+              {ladder.map((step, index) => {
+                const best = index === ladder.length - 1;
+                return (
+                  <div
+                    key={step.pieces}
+                    className={`relative px-2 py-3 md:px-4 md:py-4 ${index > 0 ? "border-l border-foreground/20" : ""}`}
+                    style={best ? { background: "hsl(var(--foreground))", color: "hsl(var(--background))" } : undefined}
+                  >
+                    {best && (
+                      <span
+                        className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap border border-dashed px-2 text-[0.95rem] leading-tight"
+                        style={{ fontFamily: "var(--font-script)", color: "var(--poppy-deep)", background: "var(--rose-soft)", borderColor: "var(--poppy)", transform: "translateX(-50%) rotate(-2deg)" }}
+                      >
+                        best value
+                      </span>
+                    )}
+                    <p className="font-sans text-[9px] uppercase tracking-[0.22em] opacity-75 md:text-[10px]">{step.pieces}</p>
+                    <p className="mt-1 font-serif text-xl leading-none md:text-[1.7rem]">{step.total}</p>
+                    <p className="mt-1.5 font-sans text-[10px] md:text-[11px]" style={!best && index > 0 ? { color: "var(--poppy-deep)" } : undefined}>
+                      {step.each}
+                    </p>
+                  </div>
+                );
+              })}
+            </Link>
+
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Link to="/browse?mode=gift" className="inline-block border px-8 py-3 font-sans text-[10px] uppercase tracking-[0.2em] text-[#faf4e8] transition-transform hover:-translate-y-0.5 md:px-10 md:py-3.5 md:text-[11px]" style={{ background: "var(--poppy)", borderColor: "var(--poppy-deep)", boxShadow: "4px 4px 0 hsl(30 12% 10% / 0.45)" }}>
                 Find Her Style
@@ -197,11 +236,8 @@ export const LandingScrollVideoHero = () => {
                 Build Your Stack
               </Link>
             </div>
-            <p className="mx-auto mt-5 max-w-[440px] font-sans text-[11px] leading-relaxed text-foreground md:text-[12px]">
-              1 for $39.95 · 5 for $79.95 · 10 for $119.95
-            </p>
-            <p className="mx-auto mt-3 max-w-[440px] font-sans text-[10px] leading-relaxed text-foreground">
-              Mix any eligible jewelry from the 2026 collection.
+            <p className="mx-auto mt-5 max-w-[440px] font-sans text-[10px] leading-relaxed text-foreground/80 md:text-[11px]">
+              Each piece in a soft velvet pouch · One signature GEA bag per order
             </p>
           </div>
         </section>
@@ -296,7 +332,7 @@ export const LandingScrollVideoHero = () => {
                   className="mt-2 text-[1.15rem]"
                   style={{ fontFamily: "var(--font-script)", color: offer.highlighted ? "var(--rose)" : "var(--poppy-deep)" }}
                 >
-                  chosen by you, yours to keep ✿
+                  {offer.script}
                 </p>
                 <p className={`mt-4 font-sans text-[12px] leading-relaxed ${offer.highlighted ? "text-background/80" : "text-foreground"}`}>
                   {offer.detail}
@@ -319,8 +355,8 @@ export const LandingScrollVideoHero = () => {
 
           <div className={`mx-auto mt-5 block w-full max-w-[700px] px-6 py-4 text-center ${scrim}`}>
             <p className="font-sans text-[12px] leading-relaxed text-foreground md:text-[13px]">
-              Choose any eligible jewelry from our <span className="font-medium">2026 collection</span>.
-              Mix categories, colors, and styles — every piece is your choice. These are not fixed sets. ✿
+              Choose any eligible jewelry. Mix categories, colors, and styles — every piece is your choice.
+              No fixed sets: the price simply follows how many pieces you pick. ✿
             </p>
           </div>
 
