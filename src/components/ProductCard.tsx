@@ -4,8 +4,8 @@ import { useCartStore } from "@/stores/cartStore";
 import { type ShopifyProduct } from "@/lib/shopify";
 import { toast } from "sonner";
 import { WishlistHeart } from "@/components/wishlist/WishlistHeart";
-import { useMemberEntitlement } from "@/hooks/useMemberEntitlement";
-import { INCLUDED_LABEL, isMemberIncludedVariant } from "@/lib/memberIncluded";
+import { INCLUDED_LABEL } from "@/lib/memberIncluded";
+import { isRetailJewelry } from "@/lib/retailOffer";
 
 /** Append width param to Shopify CDN URLs for optimized loading */
 function optimizeShopifyImage(url: string, width: number): string {
@@ -42,9 +42,8 @@ export const ProductCard = ({
 }) => {
   const variant = product.node.variants.edges[0]?.node;
   const price = product.node.priceRange.minVariantPrice;
-  const { isEntitled } = useMemberEntitlement();
-  const showIncluded = isEntitled && isMemberIncludedVariant(variant?.id);
-  const displayPrice = `$${parseFloat(price.amount).toFixed(2)}`;
+  const showIncluded = false;
+  const displayPrice = isRetailJewelry(product) ? "$39.95" : `$${parseFloat(price.amount).toFixed(2)}`;
 
   // Use up to the first three product images for the hover slideshow
   const slideshowImages = product.node.images.edges.slice(0, 3).map((edge) => edge.node);

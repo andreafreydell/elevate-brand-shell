@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { X } from "lucide-react";
 import { useMemberEntitlement } from "@/hooks/useMemberEntitlement";
 
-const STORAGE_KEY = "gea_promo_dismissed";
+const STORAGE_KEY = "gea_retail_promo_dismissed";
 
 export const PromoBar = () => {
   const [dismissed, setDismissed] = useState(true);
@@ -37,9 +37,9 @@ export const PromoBar = () => {
   if (!memberCallToAction && dismissed) return null;
 
   const content = memberCallToAction ?? {
-    to: "/how-it-works",
-    bold: "Founding offer — your price locked in for life",
-    detail: "Free shipping both ways - See membership",
+    to: "/browse?mode=gift",
+    bold: "5 pieces $79.95 · 10 pieces $119.95",
+    detail: "Find her style. Build your stack.",
   };
 
   return (

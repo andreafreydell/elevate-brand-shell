@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import {
@@ -29,6 +30,8 @@ interface CartStore {
   items: CartItem[];
   cartId: string | null;
   checkoutUrl: string | null;
+  checkoutSubtotalCents: number | null;
+  checkoutCurrency: string | null;
   isLoading: boolean;
   isSyncing: boolean;
   addItem: (item: Omit<CartItem, 'lineId' | 'cartKey'>) => Promise<void>;
@@ -59,6 +62,8 @@ export const useCartStore = create<CartStore>()(
       items: [],
       cartId: null,
       checkoutUrl: null,
+      checkoutSubtotalCents: null,
+      checkoutCurrency: null,
       isLoading: false,
       isSyncing: false,
 
@@ -82,10 +87,10 @@ export const useCartStore = create<CartStore>()(
                 checkoutUrl: result.checkoutUrl,
                 items: [{ ...item, cartKey, lineId: result.lineId }],
               });
-            }
+            } else { throw new Error('Could not create your bag. Please try again.'); }
           } else if (existingItem) {
             const newQuantity = existingItem.quantity + item.quantity;
-            if (!existingItem.lineId) return;
+            if (!existingItem.lineId) throw new Error("Please refresh your bag and try again.");
             const result = await updateShopifyCartLine(cartId, existingItem.lineId, newQuantity, {
               attributes: existingItem.attributes,
               sellingPlanId: existingItem.sellingPlanId,
@@ -94,7 +99,8 @@ export const useCartStore = create<CartStore>()(
               set({ items: get().items.map(i => i.cartKey === cartKey ? { ...i, quantity: newQuantity } : i) });
             } else if (result.cartNotFound) {
               clearCart();
-            }
+              throw new Error('Your bag expired. Please add the piece again.');
+            } else { throw new Error('Could not update your bag.'); }
           } else {
             const result = await addLineToShopifyCart(cartId, {
               variantId: item.variantId,
@@ -106,10 +112,13 @@ export const useCartStore = create<CartStore>()(
               set({ items: [...get().items, { ...item, cartKey, lineId: result.lineId ?? null }] });
             } else if (result.cartNotFound) {
               clearCart();
-            }
+              throw new Error('Your bag expired. Please add the piece again.');
+            } else { throw new Error('Could not add this piece. Please try again.'); }
           }
+          await get().syncCart();
         } catch (error) {
           console.error('Failed to add item:', error);
+          throw error;
         } finally {
           set({ isLoading: false });
         }
@@ -128,10 +137,12 @@ export const useCartStore = create<CartStore>()(
             sellingPlanId: item.sellingPlanId,
           });
           if (result.success) {
-            set({ items: get().items.map(i => i.cartKey === cartKey ? { ...i, quantity } : i) });
+            set({ items: get().items.map(i => i.cartKey === cartKey ? { ...i, quantity } : i), checkoutSubtotalCents: null });
+            await get().syncCart();
           } else if (result.cartNotFound) { clearCart(); }
         } catch (error) {
           console.error('Failed to update quantity:', error);
+          toast.error('Your bag could not be updated. Please try again.');
         } finally {
           set({ isLoading: false });
         }
@@ -147,16 +158,18 @@ export const useCartStore = create<CartStore>()(
           const result = await removeLineFromShopifyCart(cartId, item.lineId);
           if (result.success) {
             const newItems = get().items.filter(i => i.cartKey !== cartKey);
-            newItems.length === 0 ? clearCart() : set({ items: newItems });
+            newItems.length === 0 ? clearCart() : set({ items: newItems, checkoutSubtotalCents: null });
+            if(newItems.length) await get().syncCart();
           } else if (result.cartNotFound) { clearCart(); }
         } catch (error) {
           console.error('Failed to remove item:', error);
+          toast.error('This piece could not be removed. Please try again.');
         } finally {
           set({ isLoading: false });
         }
       },
 
-      clearCart: () => set({ items: [], cartId: null, checkoutUrl: null }),
+      clearCart: () => set({ items: [], cartId: null, checkoutUrl: null, checkoutSubtotalCents: null, checkoutCurrency: null }),
       getCheckoutUrl: () => get().checkoutUrl,
 
       syncCart: async () => {
@@ -166,11 +179,22 @@ export const useCartStore = create<CartStore>()(
         set({ isSyncing: true });
         try {
           const data = await storefrontApiRequest(CART_QUERY, { id: cartId });
-          if (!data) return;
+          if (!data) { set({ checkoutSubtotalCents: null }); return; }
           const cart = data?.data?.cart;
-          if (!cart || cart.totalQuantity === 0) clearCart();
+          if (!cart || cart.totalQuantity === 0) { clearCart(); return; }
+          const lines = cart.lines?.edges?.map((e: {node: {id:string;quantity:number;merchandise:{id:string;price:{amount:string;currencyCode:string}};sellingPlanAllocation?:unknown}}) => e.node) || [];
+          const items = get().items.map(item => {
+            const line = lines.find((line: {id:string})=>line.id===item.lineId);
+            return line ? {...item, quantity:line.quantity, price:line.merchandise.price} : item;
+          });
+          const represented=items.reduce((n,item)=>n+item.quantity,0)===cart.totalQuantity;
+          const hasSellingPlan=lines.some((line:{sellingPlanAllocation?:unknown})=>Boolean(line.sellingPlanAllocation));
+          set({ items, checkoutUrl:cart.checkoutUrl || get().checkoutUrl,
+            checkoutSubtotalCents:represented && !hasSellingPlan ? Math.round(Number(cart.cost?.subtotalAmount?.amount)*100) : null,
+            checkoutCurrency:cart.cost?.subtotalAmount?.currencyCode || null });
         } catch (error) {
           console.error('Failed to sync cart:', error);
+          set({checkoutSubtotalCents:null});
         } finally {
           set({ isSyncing: false });
         }

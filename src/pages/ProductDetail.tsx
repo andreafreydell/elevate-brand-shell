@@ -22,8 +22,8 @@ import { CategoryGraphic } from "@/components/product/CategoryGraphic";
 import { Loader2, Shield, Package, ChevronLeft, ChevronRight } from "lucide-react";
 import { toast } from "sonner";
 import { WishlistHeart } from "@/components/wishlist/WishlistHeart";
-import { useMemberEntitlement } from "@/hooks/useMemberEntitlement";
-import { INCLUDED_LABEL, isMemberIncludedVariant } from "@/lib/memberIncluded";
+import { INCLUDED_LABEL } from "@/lib/memberIncluded";
+import { isRetailJewelry } from "@/lib/retailOffer";
 
 interface Metafield {
   key: string;
@@ -75,7 +75,6 @@ const CATEGORY_ROUTES: Record<string, { path: string; label: string }> = {
 
 const ProductDetail = () => {
   const { handle } = useParams<{ handle: string }>();
-  const { isEntitled } = useMemberEntitlement();
   const [product, setProduct] = useState<ProductNode | null>(null);
   const [loading, setLoading] = useState(true);
   const [selectedVariantIdx, setSelectedVariantIdx] = useState(0);
@@ -189,8 +188,8 @@ const ProductDetail = () => {
 
   const category = product.productType || itemType || "Jewelry";
   const price = variant?.price || product.priceRange.minVariantPrice;
-  const displayPrice = `${price.currencyCode} ${parseFloat(price.amount).toFixed(2)}`;
-  const showIncluded = isEntitled && isMemberIncludedVariant(variant?.id);
+  const displayPrice = isRetailJewelry({node:product}) ? "$39.95" : `${price.currencyCode} ${parseFloat(price.amount).toFixed(2)}`;
+  const showIncluded = false;
 
   const collection = CATEGORY_ROUTES[category] || {
     path: `/${category.toLowerCase()}`,
@@ -397,7 +396,7 @@ const ProductDetail = () => {
                 )}
               </div>
               <p className="text-[10px] tracking-[0.15em] font-sans text-muted-foreground mb-4 md:mb-6">
-                Keep it from a rental for <ScriptNumber>60%</ScriptNumber> off list
+                5 pieces $79.95 · 10 pieces $119.95 · Mix eligible pieces
               </p>
 
               {product.options.length > 0 && product.options[0].name !== "Title" && (
@@ -453,7 +452,7 @@ const ProductDetail = () => {
                   to="/how-it-works"
                   className="block w-full border border-foreground py-3.5 text-center text-[11px] tracking-[0.25em] uppercase font-sans text-foreground transition-colors hover:bg-foreground hover:text-background"
                 >
-                  Subscribe to Join
+                  Find Her Style
                 </Link>
                 <Link
                   to="/how-it-works"
@@ -464,7 +463,7 @@ const ProductDetail = () => {
               </div>
 
               <div className="flex items-center justify-center gap-2 md:gap-4 mb-4 md:mb-6">
-                {["Cancel Anytime", "Free Returns", "Sanitized & Sealed"].map((item) => (
+                {["Yours to Keep", "Mix Your Favorites", "Individual Velvet Pouches"].map((item) => (
                   <span key={item} className="text-[9px] tracking-[0.15em] uppercase font-sans text-muted-foreground">
                     {item}
                   </span>
@@ -579,7 +578,7 @@ const ProductDetail = () => {
                 <MarginNote attribution="GEA Curator">
                   {outfitStyles[0]
                     ? `Best worn in a ${outfitStyles[0].toLowerCase()} aesthetic - the piece commands presence without asking for it.`
-                    : "This piece arrives restored and sealed. Access it through your cycle, then decide whether it is the one you keep."}
+                    : "Find the piece that feels like you. Wear it alone or add it to your personal stack."}
                 </MarginNote>
               </div>
             </div>
@@ -641,18 +640,18 @@ const ProductDetail = () => {
             {[
               {
                 icon: Shield,
-                label: "Damage Clarity Promise",
-                body: "We document every piece before it ships. If it arrives damaged, we make it right - no questions.",
+                label: "Care in the Details",
+                body: "Explore the material, finish and fit details to choose with confidence.",
               },
               {
                 icon: Package,
-                label: "Sanitized & Sealed",
-                body: "Every piece is professionally restored and sealed in our signature packaging before delivery.",
+                label: "Beautifully Presented",
+                body: "Every piece has its own soft velvet pouch, with your order in our signature GEA bag.",
               },
               {
                 icon: Loader2,
-                label: "Cancel Anytime",
-                body: "No commitment. No lock-in. Cancel anytime, with your access remaining active through the end of your current cycle.",
+                label: "More Room to Stack",
+                body: "Choose five pieces for $79.95 or ten for $119.95. Mix gifts with favorites for yourself.",
               },
             ].map(({ icon: Icon, label, body }, index) => (
               <div
@@ -691,7 +690,7 @@ const ProductDetail = () => {
                 to="/how-it-works"
                 className="border border-foreground bg-foreground px-12 py-3.5 text-[11px] tracking-[0.25em] uppercase font-sans text-background hover:bg-transparent hover:text-foreground transition-colors whitespace-nowrap text-center"
               >
-                See Membership
+                Build Your Stack
               </Link>
               <Link
                 to="/browse"

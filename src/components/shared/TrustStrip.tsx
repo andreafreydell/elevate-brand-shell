@@ -2,17 +2,17 @@ import { Shield, RefreshCw, Truck, Wrench, Ban, Gem, Heart } from "lucide-react"
 
 const trustItems = {
   full: [
-    { icon: Shield, text: "Sanitized & Sealed" },
-    { icon: Wrench, text: "Repair Guarantee" },
-    { icon: Truck, text: "Secure Delivery" },
-    { icon: Gem, text: "Damage Clarity" },
-    { icon: Heart, text: "Keep Your Favorite" },
-    { icon: Ban, text: "Cancel Anytime" },
+    { icon: Shield, text: "Individual Velvet Pouches" },
+    { icon: Wrench, text: "Care in Every Detail" },
+    { icon: Truck, text: "Signature GEA Bag" },
+    { icon: Gem, text: "Clear Product Details" },
+    { icon: Heart, text: "Yours to Keep" },
+    { icon: Ban, text: "Mix Your Favorites" },
   ],
   compact: [
-    { icon: Ban, text: "Cancel Anytime" },
-    { icon: Shield, text: "Sanitized & Sealed" },
-    { icon: Truck, text: "Free Returns" },
+    { icon: Ban, text: "Mix Your Favorites" },
+    { icon: Shield, text: "Individual Velvet Pouches" },
+    { icon: Truck, text: "Thoughtful Gifting" },
   ],
 };
 

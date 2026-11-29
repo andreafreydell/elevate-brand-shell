@@ -66,7 +66,7 @@ const LaunchGate = ({ children }: LaunchGateProps) => {
 
         {/* Micro-copy */}
         <p className="text-[11px] tracking-[0.15em] text-muted-foreground mt-8 leading-relaxed">
-          Members and press: check your inbox for the access code.
+          For preview access, use your GEA access code.
         </p>
 
         {/* Inquiry line */}

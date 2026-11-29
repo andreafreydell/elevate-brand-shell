@@ -3,10 +3,10 @@ import { NewsletterCapture } from "@/components/shared/NewsletterCapture";
 import { WavyDivider } from "@/components/craft/WavyDivider";
 
 const footerLinks = {
-  Membership: [
+  Shop: [
     { label: "How It Works", href: "/how-it-works" },
-    { label: "Refer a Friend", href: "/refer" },
-    { label: "Ambassador", href: "/ambassador" },
+    { label: "Find Her Style", href: "/browse?mode=gift" },
+    { label: "Build Your Stack", href: "/browse?mode=stack" },
   ],
   Company: [
     { label: "About GEA", href: "/about" },
@@ -42,7 +42,7 @@ export const SiteFooter = ({ hideNewsletter }: { hideNewsletter?: boolean }) => 
               wear who you're becoming ✿
             </p>
             <p className="mt-2 max-w-[210px] font-sans text-[11px] leading-relaxed text-muted-foreground">
-              Jewelry membership for women in bloom.
+              Beautiful gifts. Personal stacks. Quality worth keeping.
             </p>
           </div>
 

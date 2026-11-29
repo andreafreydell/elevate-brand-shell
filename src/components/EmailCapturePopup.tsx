@@ -103,10 +103,10 @@ export const EmailCapturePopup = () => {
               jewelry expert. About you, not about us.
             </p>
             <Link
-              to="/how-it-works"
+              to="/browse?mode=gift"
               className="mt-4 inline-block text-[11px] tracking-[0.15em] uppercase font-sans text-muted-foreground underline underline-offset-4 transition-colors hover:text-foreground"
             >
-              See Membership Details
+              Find Her Style
             </Link>
 
             {submitted ? (
@@ -141,7 +141,7 @@ export const EmailCapturePopup = () => {
                   {loading ? "Submitting..." : "Write My New Chapter"}
                 </button>
                 <p className="mt-3 text-center font-sans text-[11px] text-muted-foreground">
-                  Free forever — membership is a separate love story ✿
+                  Find your style. Build your stack. Make it personal. ✿
                 </p>
                 <p className="mt-3 text-center font-sans text-[11px] text-muted-foreground">
                   We respect your privacy. Read our{" "}

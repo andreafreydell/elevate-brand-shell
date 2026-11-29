@@ -17,7 +17,7 @@ import {
 const primaryLinks = [
   { label: "Home", href: "/" },
   { label: "Our Story", href: "/about" },
-  { label: "How It Works", href: "/how-it-works" },
+  { label: "Find Her Style", href: "/browse?mode=gift" },
 ];
 
 type CatLink = { label: string; href: string; children?: { label: string; href: string }[] };
@@ -247,8 +247,8 @@ export const Navbar = () => {
                 Return Shipment
               </Link>
             ) : (
-              <Link to="/how-it-works" className={membershipCtaClass}>
-                See Membership
+              <Link to="/browse?mode=stack" className={membershipCtaClass}>
+                Build Your Stack
               </Link>
             )}
           </div>
@@ -409,7 +409,7 @@ export const Navbar = () => {
                     onClick={() => toggleMobile(false)}
                     className={`${membershipCtaClass} w-full`}
                   >
-                    See Membership
+                    Build Your Stack
                   </Link>
                 )}
               </div>

@@ -457,7 +457,14 @@ export async function fetchProductsByHandles(handles: string[]): Promise<Shopify
 // Cart mutations
 export const CART_QUERY = `
   query cart($id: ID!) {
-    cart(id: $id) { id totalQuantity }
+    cart(id: $id) {
+      id totalQuantity checkoutUrl
+      cost { subtotalAmount { amount currencyCode } }
+      lines(first: 250) { edges { node { id quantity
+        sellingPlanAllocation { sellingPlan { id } }
+        merchandise { ... on ProductVariant { id price { amount currencyCode } } }
+      } } }
+    }
   }
 `;
 
@@ -609,7 +616,7 @@ export async function addLineToShopifyCart(cartId: string, item: ShopifyCartLine
       sellingPlanId: candidate.sellingPlanAllocation?.sellingPlan?.id ?? null,
     }) === targetSignature;
   });
-  return { success: true, lineId: newLine?.node?.id };
+  return { success: Boolean(newLine?.node?.id), lineId: newLine?.node?.id };
 }
 
 export async function updateShopifyCartLine(
@@ -631,7 +638,7 @@ export async function updateShopifyCartLine(
   const userErrors = data?.data?.cartLinesUpdate?.userErrors || [];
   if (isCartNotFoundError(userErrors)) return { success: false, cartNotFound: true };
   if (userErrors.length > 0) return { success: false };
-  return { success: true };
+  return { success: Boolean(data?.data?.cartLinesUpdate?.cart) };
 }
 
 export async function removeLineFromShopifyCart(cartId: string, lineId: string): Promise<{ success: boolean; cartNotFound?: boolean }> {
@@ -643,5 +650,5 @@ export async function removeLineFromShopifyCart(cartId: string, lineId: string):
   const userErrors = data?.data?.cartLinesRemove?.userErrors || [];
   if (isCartNotFoundError(userErrors)) return { success: false, cartNotFound: true };
   if (userErrors.length > 0) return { success: false };
-  return { success: true };
+  return { success: Boolean(data?.data?.cartLinesRemove?.cart) };
 }
