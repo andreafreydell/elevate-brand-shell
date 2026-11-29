@@ -22,7 +22,7 @@ const Privacy = () => {
       title="Privacy Policy"
       seoTitle="Privacy Policy - GEA | How We Protect Your Information"
       description="GEA's Privacy Policy explains what data we collect, how we use it, which services we work with, and your rights. Written in plain language, not legalese."
-      lastUpdated="June 2026"
+      lastUpdated="November 2026"
       intro={
         <>
           <LegalParagraph>
@@ -43,7 +43,8 @@ const Privacy = () => {
         <LegalList
           items={[
             "Account details: name, email address, shipping address, phone number",
-            "Payment information: processed securely through Stripe (we do not store your card details)",
+            "Retail order details: the products you purchase, order totals, billing and shipping information",
+            "Payment information: retail payments are processed through Shopify checkout and its payment providers; existing membership payments are processed through Stripe. We do not store your full card details.",
             "Style preferences: taste profile responses, piece selections, keep history",
             "Becoming Profile & chapter responses: answers you share in The Next Chapter (including free-text responses), used to personalize your monthly chapters",
             "Communications: messages you send us, survey responses, review content",
@@ -68,8 +69,8 @@ const Privacy = () => {
         <LegalList
           items={[
             <span key="deliver">
-              <strong>Deliver your membership:</strong> Process payments,
-              manage your access, fulfill shipments, handle returns
+              <strong>Fulfill purchases and service existing memberships:</strong> Process payments,
+              manage orders and member access, fulfill shipments, handle returns
             </span>,
             <span key="personalize">
               <strong>Personalize your experience:</strong> Curate piece
@@ -78,7 +79,7 @@ const Privacy = () => {
             </span>,
             <span key="communicate">
               <strong>Communicate with you:</strong> Send shipping updates,
-              membership information, styling content, and promotional emails
+              order and account information, styling content, and promotional emails
               (you can opt out of marketing emails at any time)
             </span>,
             <span key="improve">
@@ -109,10 +110,18 @@ const Privacy = () => {
 
         <LegalList
           items={[
+            <span key="shopify">
+              <strong>Shopify</strong> - Retail checkout and order processing.
+              Shopify and the payment provider shown at checkout process retail
+              payment information. GEA does not store your full card number.{" "}
+              <a href="https://www.shopify.com/legal/privacy" {...externalLinkProps}>
+                Shopify Privacy Policy
+              </a>
+            </span>,
             <span key="stripe">
-              <strong>Stripe</strong> - Payment processing. Stripe handles all
-              payment card data under PCI-DSS Level 1 compliance. GEA never
-              sees or stores your full card number.{" "}
+              <strong>Stripe</strong> - Existing membership payment processing.
+              Stripe handles membership payment card data under PCI-DSS Level 1
+              compliance. GEA never sees or stores your full card number.{" "}
               <a href="https://stripe.com/privacy" {...externalLinkProps}>
                 Stripe Privacy Policy
               </a>
@@ -229,7 +238,7 @@ const Privacy = () => {
             <span key="transactional">
               <strong>Transactional emails:</strong> Order confirmations,
               shipping updates, return reminders, account notifications. These
-              are essential to your membership and cannot be opted out of.
+              are essential to your orders, account, or existing membership and cannot be opted out of.
             </span>,
             <span key="membership">
               <strong>Membership content:</strong> Styling guides, care tips,
@@ -311,7 +320,7 @@ const Privacy = () => {
         </LegalParagraph>
         <LegalList
           items={[
-            "Payment data is processed by Stripe under PCI-DSS Level 1 compliance",
+            "Retail payment data is processed through Shopify checkout and its payment providers; existing membership payment data is processed by Stripe under PCI-DSS Level 1 compliance",
             "Database access is restricted through authentication and access controls",
             "All data transmitted between your browser and our servers is encrypted via HTTPS/TLS",
             "Access to member data is restricted to authorized personnel only",

@@ -14,18 +14,20 @@ const inlineLinkClassName =
 const Terms = () => {
   return (
     <LegalDocument
-      title="Terms of Service"
-      seoTitle="Terms of Service - GEA | Fashion-House Jewelry Access"
-      description="Read GEA's Terms of Service. Clear, plain-language terms covering membership, access, billing, piece care, shipping, returns, and your rights as a GEA member."
+      title="Existing Membership Terms"
+      seoTitle="Existing Membership Terms - GEA"
+      description="Terms for existing GEA memberships, including rental access, recurring billing, piece care, and returns. Retail purchases have separate terms."
       lastUpdated="June 2026"
       intro={
         <>
           <LegalParagraph>
-            Welcome to GEA. These Terms of Service govern your use of our platform, your
-            membership, and your access to our jewelry collection. Please read them carefully.
+            These terms apply to existing GEA memberships and the related rental access,
+            recurring billing, and member services. The membership terms below are retained
+            for existing members.
           </LegalParagraph>
           <LegalParagraph>
-            By creating an account, purchasing a membership, submitting information through our platform, or accessing any part of <strong>geagems.com</strong>, you agree to these Terms. If you do not agree, please do not use our services.
+            Shopping for jewelry to own? Our <Link to="/terms" className={inlineLinkClassName}>retail purchase terms</Link> cover
+            one-time purchases. These existing membership terms do not govern retail orders.
           </LegalParagraph>
           <LegalParagraph>
             GEA is operated by <strong>AMBIENTE HOME LLC</strong>, a Florida limited liability company
